@@ -5,11 +5,18 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  var RED_BALLS = [1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];
+  var BLUE_BALLS = [3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];
+  function ballColor(n) {
+    if (RED_BALLS.indexOf(n) >= 0) return "red";
+    if (BLUE_BALLS.indexOf(n) >= 0) return "blue";
+    return "green";
+  }
   function balls(nums, extra) {
     var h = '<div class="balls">' + (nums || []).map(function (n) {
-      return '<span class="ball">' + n + "</span>";
+      return '<span class="ball ' + ballColor(n) + '">' + n + "</span>";
     }).join("");
-    if (extra != null) h += '<span class="ball extra">' + extra + "</span>";
+    if (extra != null) h += '<span class="ball extra ' + ballColor(extra) + '">' + extra + "</span>";
     return h + "</div>";
   }
 
@@ -34,7 +41,7 @@
   var p7 = D.pending7 || {};
   var sets = p.sets || {};
   var setNames = Object.keys(sets);
-  var picksHtml = setNames.map(function (k) {
+  var picksHtml = "<p class='muted'><span class='dot red'></span>紅波 <span class='dot blue'></span>藍波 <span class='dot green'></span>綠波（金圈為特別號碼）</p>" + setNames.map(function (k) {
     return '<p class="set-name">' + esc(k) + "</p>" + balls(sets[k]);
   }).join("");
   if (p7.numbers) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(p7.numbers);
@@ -72,7 +79,7 @@
     return (list || []).map(function (x) { return x[0] + "（" + x[1] + "）"; }).join("、");
   }
   var freqRows = (st.freq || []).map(function (f) {
-    return "<tr><td>" + f.n + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
+    return "<tr><td><span class='dot " + ballColor(f.n) + "'></span>" + f.n + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
   }).join("");
   document.getElementById("stats-content").innerHTML =
     '<div class="card"><h2>第五代攪珠機時代統計（' + esc(D.gen5_from) + " 起）</h2>" +
