@@ -116,4 +116,268 @@
     "<h3>版本紀錄</h3>" + (D.version_history || []).map(function (v) {
       return "<p><strong>" + esc(v.version) + "</strong>（" + esc(v.date) + "）：" + esc(v.change) + "</p>";
     }).join("") + "</div>";
+
+  // ---- Seven-number detail (angles + probabilities) ----
+  var sd = D.seven_detail || {};
+  if (sd.table && sd.table.length) {
+    var w = sd.weights || {};
+    var sevenRows = sd.table.map(function (r) {
+      return "<tr><td><span class='dot " + ballColor(r.n) + "'></span>" + r.n + "</td><td class='num'>" + r.freq +
+        "</td><td class='num'>" + r.last50 + "</td><td class='num'>" + r.omission +
+        "</td><td class='num'>" + r.special + "</td><td class='num'>" + r.score + "</td></tr>";
+    }).join("");
+    var probRows = (sd.probs || []).map(function (x) {
+      return "<tr><td>包含 " + x.k + " 個正選</td><td class='num'>" + x.p + "%</td></tr>";
+    }).join("");
+    document.getElementById("picks-content").innerHTML +=
+      '<div class="card"><h2>七字複式角度數據</h2>' +
+      "<p>六個角度權重：基準期頻率 " + w.long_freq + "、近期熱度 " + w.recent_heat + "、遺漏 " + w.omission +
+      "、配對共現 " + w.pair + "、特別號碼 " + w.special_freq + "、避熱門 " + w.anti_popular + "。</p>" +
+      "<table><tr><th>號碼</th><th class='num'>基準期頻率</th><th class='num'>近 50 期</th><th class='num'>遺漏</th><th class='num'>特別號次數</th><th class='num'>綜合分</th></tr>" +
+      sevenRows + "</table>" +
+      "<h3>七字包含正選機率（理論值）</h3>" +
+      "<p>期望包含 " + sd.expected + " 個正選；任何 7 個號碼包含全部 6 個正選嘅機率都係 7/13,983,816，角度只係組織覆蓋，唔提高機率。</p>" +
+      "<table><tr><th>情況</th><th class='num'>機率</th></tr>" + probRows + "</table></div>";
+  }
+
+  // ---- 49-era stats card ----
+  var st49 = D.stats49 || {};
+  if (st49.freq) {
+    var rows49 = st49.freq.map(function (f) {
+      return "<tr><td><span class='dot " + ballColor(f.n) + "'></span>" + f.n + "</td><td class='num'>" + f.count +
+        "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td><td class='num'>" + f.last30 +
+        "</td><td class='num'>" + f.special + "</td></tr>";
+    }).join("");
+    var spTop = (st49.special_top || []).map(function (x) { return x[0] + "（" + x[1] + "）"; }).join("、");
+    document.getElementById("stats-content").innerHTML +=
+      '<div class="card"><h2>49 時代參考統計（2002 年起，' + st49.draws + ' 期）</h2>' +
+      "<p>只作參考，唔入推介基準。卡方 χ² = " + st49.chi_square_df48 + "（df=48）。特別號碼最常出現：" + spTop + "。</p>" +
+      "<table><tr><th>號碼</th><th class='num'>出現次數</th><th class='num'>遺漏期數</th><th class='num'>近 50 期</th><th class='num'>近 30 期</th><th class='num'>特別號次數</th></tr>" +
+      rows49 + "</table></div>";
+  }
+
+  // ---- Bar helper ----
+  function barRow(label, value, max, suffix) {
+    var pct = max > 0 ? Math.round(value / max * 100) : 0;
+    return '<div class="bar-row"><span class="bar-label">' + label + '</span>' +
+      '<span class="bar-track"><span class="bar-fill" style="width:' + pct + '%"></span></span>' +
+      '<span class="bar-val">' + value + (suffix || "") + "</span></div>";
+  }
+
+  // ---- Structure ----
+  function structureHtml(st, title) {
+    if (!st) return "";
+    var oddMax = Math.max.apply(null, st.odd_dist);
+    var bigMax = Math.max.apply(null, st.big_dist);
+    var sumMax = Math.max.apply(null, st.sum_buckets.map(function (b) { return b.count; }));
+    var h = '<div class="card"><h2>' + title + "（" + st.draws + " 期）</h2>";
+    h += "<h3>奇偶比分布（奇數個數）</h3>" + st.odd_dist.map(function (c, i) {
+      return barRow(i + " 奇 " + (6 - i) + " 偶", c, oddMax, " 期");
+    }).join("");
+    h += "<h3>大小比分布（大 = 25–49）</h3>" + st.big_dist.map(function (c, i) {
+      return barRow(i + " 大 " + (6 - i) + " 細", c, bigMax, " 期");
+    }).join("");
+    h += "<h3>和值分布</h3><p>平均和值 " + st.sum_mean + "，範圍 " + st.sum_min + "–" + st.sum_max + "。</p>" +
+      st.sum_buckets.map(function (b) { return barRow(b.range, b.count, sumMax, " 期"); }).join("");
+    h += "<h3>連號同區間</h3><p>有連號嘅期數佔 " + st.consec_rate + "%。五個區間（1–10／11–20／21–30／31–40／41–49）平均個數：" +
+      st.zone_avg.join("、") + "。</p>";
+    h += "<p>生日號碼集中：全部號碼 ≤31 嘅期數只有 " + st.all_le31 + " 期（共 " + st.draws +
+      " 期），即係避開全部生日號碼可以減少同人分獎嘅機會，但唔影響中獎機率。</p></div>";
+    return h;
+  }
+  document.getElementById("structure-content").innerHTML =
+    structureHtml(D.structure_gen5, "組合結構 — 第五代攪珠機基準") +
+    structureHtml(D.structure49, "組合結構 — 49 時代參考");
+
+  // ---- Randomness ----
+  var rnd = D.randomness || {};
+  var hotRows = (rnd.hot_backtests || []).map(function (b) {
+    return "<tr><td>回望 " + b.lookback + " 期</td><td class='num'>" + b.draws + "</td><td class='num'>" + b.avg_hits + "</td><td class='num'>" + rnd.theory + "</td></tr>";
+  }).join("");
+  document.getElementById("randomness-content").innerHTML =
+    '<div class="card"><h2>隨機性驗證</h2>' +
+    "<p>第五代攪珠機基準期卡方檢驗：χ² = " + rnd.gen5_chi2 + "（df=48），p = " + rnd.gen5_p +
+    "。白話講：如果開獎完全隨機，出現而家咁大或更大嘅頻率偏差嘅機會約 " + Math.round((rnd.gen5_p || 0) * 100) +
+    "%，屬正常波動，冇證據顯示號碼唔隨機。</p>" +
+    "<h3>熱門策略真回測</h3><p>策略：每期揀之前 N 期出現最多嘅 6 個號碼，量度平均命中，對照隨機期望 " + rnd.theory + "。</p>" +
+    "<table><tr><th>策略</th><th class='num'>回測期數</th><th class='num'>平均命中</th><th class='num'>隨機期望</th></tr>" + hotRows + "</table>" +
+    "<p>結論：熱門策略冇可靠咁贏過隨機期望，頻率偏差屬小樣本噪音。呢個係點解框架只用統計做結構紀律，唔聲稱預測。</p></div>";
+
+  // ---- Full history ----
+  var eh = D.era_history || {};
+  var poolRows = (eh.pools || []).map(function (x) {
+    return "<tr><td>" + x.pool + " 個號碼池</td><td class='num'>" + x.draws + "</td></tr>";
+  }).join("");
+  function drawLine(d) {
+    return "<p><strong>" + esc(d.issue) + "</strong> · " + esc(d.date || "日期未載") + "</p>" + balls(d.mains, d.extra);
+  }
+  var hs = D.history_sample || {};
+  document.getElementById("history-content").innerHTML =
+    '<div class="card"><h2>全歷史（1976 年至今，共 ' + D.total_draws + ' 期）</h2>' +
+    "<table><tr><th>年代號碼池</th><th class='num'>期數</th></tr>" + poolRows + "</table>" +
+    "<p>年代調整卡方檢驗（按各年代號碼池調整期望值）：χ² = " + eh.chi_square_df48 + "（df=48），p = " + eh.p_value +
+    "。年代分界屬約略，結果只作參考，唔入推介基準。</p>" +
+    "<h3>最早幾期</h3>" + (hs.earliest || []).map(drawLine).join("") +
+    "<h3>最近幾期</h3>" + (hs.latest || []).map(drawLine).join("") + "</div>";
+
+  // ---- Generator ----
+  var genState = {};
+  function genGridHtml() {
+    var h = '<div class="pick-grid">';
+    for (var i = 1; i <= 49; i++) {
+      var st = genState[i] || 0;
+      var cls = st === 1 ? " include" : st === 2 ? " exclude" : "";
+      h += '<button type="button" class="pick-btn' + cls + '" data-n="' + i + '">' + i + "</button>";
+    }
+    return h + "</div>";
+  }
+  document.getElementById("generator-content").innerHTML =
+    '<div class="card"><h2>選號產生器</h2>' +
+    "<p>撳號碼切換：普通 → 必選（綠）→ 排除（紅）→ 普通。條件只幫你避開熱門組合特徵、減少分獎風險，唔會提高中獎機率——任何 6 個號碼中頭獎機率都係 1/13,983,816。</p>" +
+    '<div id="gen-grid">' + genGridHtml() + "</div>" +
+    '<div class="controls">' +
+    '<label>奇數個數 <select id="gen-odd"><option value="">不限</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>' +
+    '<label>連號上限 <select id="gen-consec"><option value="5">不限</option><option value="0">0 對</option><option value="1">1 對</option><option value="2">2 對</option></select></label>' +
+    '<label>和值下限 <input id="gen-smin" type="number" value="21" min="21" max="279"></label>' +
+    '<label>和值上限 <input id="gen-smax" type="number" value="279" min="21" max="279"></label>' +
+    '<label>產生注數 <select id="gen-count"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>' +
+    '<label><input id="gen-avoid31" type="checkbox"> 避開全部 ≤31（生日號碼）</label>' +
+    '<button type="button" id="gen-run" class="action-btn">隨機產生組合</button>' +
+    "</div>" +
+    '<div id="gen-result"></div></div>';
+  document.getElementById("gen-grid").addEventListener("click", function (e) {
+    var b = e.target.closest(".pick-btn");
+    if (!b) return;
+    var n = +b.dataset.n;
+    genState[n] = ((genState[n] || 0) + 1) % 3;
+    b.className = "pick-btn" + (genState[n] === 1 ? " include" : genState[n] === 2 ? " exclude" : "");
+  });
+  document.getElementById("gen-run").addEventListener("click", function () {
+    var inc = [], exc = [];
+    for (var i = 1; i <= 49; i++) {
+      if (genState[i] === 1) inc.push(i);
+      if (genState[i] === 2) exc.push(i);
+    }
+    var oddSel = document.getElementById("gen-odd").value;
+    var maxConsec = +document.getElementById("gen-consec").value;
+    var smin = +document.getElementById("gen-smin").value || 21;
+    var smax = +document.getElementById("gen-smax").value || 279;
+    var count = +document.getElementById("gen-count").value;
+    var avoid31 = document.getElementById("gen-avoid31").checked;
+    var out = document.getElementById("gen-result");
+    if (inc.length > 6) { out.innerHTML = "<p>必選號碼多過 6 個，請減少。</p>"; return; }
+    function okCombo(c) {
+      var s = c.slice().sort(function (a, b) { return a - b; });
+      var sum = s.reduce(function (a, b) { return a + b; }, 0);
+      if (sum < smin || sum > smax) return false;
+      if (oddSel !== "" && s.filter(function (x) { return x % 2; }).length !== +oddSel) return false;
+      var pairs = 0;
+      for (var j = 0; j < 5; j++) if (s[j + 1] - s[j] === 1) pairs++;
+      if (pairs > maxConsec) return false;
+      if (avoid31 && s[5] <= 31) return false;
+      return true;
+    }
+    var results = [];
+    var tries = 0;
+    while (results.length < count && tries < 200000) {
+      tries++;
+      var c = inc.slice();
+      while (c.length < 6) {
+        var x = 1 + Math.floor(Math.random() * 49);
+        if (c.indexOf(x) < 0 && exc.indexOf(x) < 0) c.push(x);
+      }
+      if (okCombo(c)) results.push(c.sort(function (a, b) { return a - b; }));
+    }
+    if (!results.length) {
+      out.innerHTML = "<p>條件太嚴，試咗好多次都組唔到，請放寬條件。</p>";
+      return;
+    }
+    out.innerHTML = results.map(function (c, i) {
+      return '<p class="set-name">組合 ' + (i + 1) + "</p>" + balls(c);
+    }).join("") + "<p class='muted'>隨機產生，只係結構篩選，唔係預測。</p>";
+  });
+
+  // ---- Checker ----
+  var recent20 = D.recent20 || [];
+  var checkSel = {};
+  document.getElementById("checker-content").innerHTML =
+    '<div class="card"><h2>中獎比對</h2>' +
+    '<label>對邊一期 <select id="chk-draw">' +
+    recent20.map(function (d, i) {
+      return '<option value="' + i + '">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</option>";
+    }).join("") + "</select></label>" +
+    '<div id="chk-winning"></div>' +
+    "<p>揀你買嘅 6 個號碼（已揀 <span id='chk-count'>0</span>/6）：</p>" +
+    '<div class="pick-grid" id="chk-grid">' +
+    Array.from({ length: 49 }, function (_, i) {
+      return '<button type="button" class="pick-btn" data-n="' + (i + 1) + '">' + (i + 1) + "</button>";
+    }).join("") + "</div>" +
+    '<div id="chk-result"></div>' +
+    "<p class='muted'>獎級：頭獎 6 個正選；二獎 5 個正選＋特別號碼；三獎 5 個；四獎 4 個＋特別號碼；五獎 4 個；六獎 3 個＋特別號碼；七獎 3 個。</p></div>";
+  function chkRender() {
+    var d = recent20[+document.getElementById("chk-draw").value] || {};
+    document.getElementById("chk-winning").innerHTML = "<p>開獎號碼：</p>" + balls(d.mains, d.extra);
+    var sel = Object.keys(checkSel).filter(function (k) { return checkSel[k]; }).map(Number);
+    document.getElementById("chk-count").textContent = sel.length;
+    var res = document.getElementById("chk-result");
+    if (sel.length !== 6) { res.innerHTML = ""; return; }
+    var hits = sel.filter(function (x) { return (d.mains || []).indexOf(x) >= 0; }).length;
+    var extraHit = sel.indexOf(d.extra) >= 0;
+    var prize = "無獎";
+    if (hits === 6) prize = "頭獎";
+    else if (hits === 5 && extraHit) prize = "二獎";
+    else if (hits === 5) prize = "三獎";
+    else if (hits === 4 && extraHit) prize = "四獎";
+    else if (hits === 4) prize = "五獎";
+    else if (hits === 3 && extraHit) prize = "六獎";
+    else if (hits === 3) prize = "七獎";
+    res.innerHTML = "<p>你嘅號碼：</p>" + balls(sel.sort(function (a, b) { return a - b; })) +
+      "<p><strong>命中 " + hits + " 個正選" + (extraHit ? "＋特別號碼" : "") + " — " + prize + "</strong></p>";
+  }
+  document.getElementById("chk-draw").addEventListener("change", chkRender);
+  document.getElementById("chk-grid").addEventListener("click", function (e) {
+    var b = e.target.closest(".pick-btn");
+    if (!b) return;
+    var n = +b.dataset.n;
+    var sel = Object.keys(checkSel).filter(function (k) { return checkSel[k]; });
+    if (!checkSel[n] && sel.length >= 6) return;
+    checkSel[n] = !checkSel[n];
+    b.className = "pick-btn" + (checkSel[n] ? " include" : "");
+    chkRender();
+  });
+  chkRender();
+
+  // ---- Budget ----
+  document.getElementById("budget-content").innerHTML =
+    '<div class="card"><h2>預算紀律</h2>' +
+    "<p>六合彩係娛樂開支，唔係投資。先定預算，輸咗唔追數。</p>" +
+    '<div class="controls">' +
+    '<label>每期注數 <input id="bud-tickets" type="number" value="1" min="1" max="100"></label>' +
+    '<label>每注金額 HK$ <input id="bud-price" type="number" value="10" min="1" max="1000"></label>' +
+    '<label>每月買幾多期 <input id="bud-draws" type="number" value="13" min="1" max="31"></label>' +
+    "</div>" +
+    '<div id="bud-result"></div>' +
+    "<p>頭獎機率 1/13,983,816，買多啲注只係線性增加機會，期望回報仍然係負數。量力而為，唔好借錢買，唔好追數。</p>" +
+    "<p class='muted'>如博彩影響生活，可致電平和基金熱線 1834 633 求助。</p></div>";
+  function budRender() {
+    var t = +document.getElementById("bud-tickets").value || 0;
+    var price = +document.getElementById("bud-price").value || 0;
+    var draws = +document.getElementById("bud-draws").value || 0;
+    var perDraw = t * price;
+    var perMonth = perDraw * draws;
+    var perYear = perMonth * 12;
+    var yearTickets = t * draws * 12;
+    var odds = yearTickets > 0 ? Math.round(13983816 / yearTickets).toLocaleString("en-US") : "—";
+    document.getElementById("bud-result").innerHTML =
+      '<div class="big-stats">' +
+      '<div class="stat"><div class="v">HK$' + perDraw.toLocaleString("en-US") + '</div><div class="k">每期</div></div>' +
+      '<div class="stat"><div class="v">HK$' + perMonth.toLocaleString("en-US") + '</div><div class="k">每月</div></div>' +
+      '<div class="stat"><div class="v">HK$' + perYear.toLocaleString("en-US") + '</div><div class="k">每年</div></div>' +
+      "</div><p>買足一年（" + yearTickets + " 注），中頭獎機會約 1/" + odds + "。</p>";
+  }
+  ["bud-tickets", "bud-price", "bud-draws"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", budRender);
+  });
+  budRender();
+
 })();

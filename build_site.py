@@ -41,7 +41,7 @@ def load_draws():
                               "extra": int(r["special_number"])}
     dated = sorted((d for d in seen.values() if d["date"]),
                    key=lambda x: (x["date"], x["issue"]))
-    return dated, len(seen)
+    return dated, len(seen), list(seen.values())
 
 
 def stats(rows):
@@ -49,12 +49,17 @@ def stats(rows):
     freq = {i: 0 for i in range(1, 50)}
     last_seen = {i: None for i in range(1, 50)}
     last50 = {i: 0 for i in range(1, 50)}
+    last30 = {i: 0 for i in range(1, 50)}
+    special = {i: 0 for i in range(1, 50)}
     for idx, r in enumerate(rows):
+        special[r["extra"]] += 1
         for m in r["mains"]:
             freq[m] += 1
             last_seen[m] = idx
             if idx >= n - 50:
                 last50[m] += 1
+            if idx >= n - 30:
+                last30[m] += 1
     omission = {i: (n - 1 - last_seen[i]) if last_seen[i] is not None else n for i in freq}
     expected = n * 6 / 49
     chi2 = sum((freq[i] - expected) ** 2 / expected for i in freq) if n else 0
@@ -62,18 +67,169 @@ def stats(rows):
         "draws": n,
         "expected_per_number": round(expected, 2),
         "chi_square_df48": round(chi2, 1),
-        "freq": [{"n": i, "count": freq[i], "omission": omission[i], "last50": last50[i]}
+        "freq": [{"n": i, "count": freq[i], "omission": omission[i], "last50": last50[i],
+                  "last30": last30[i], "special": special[i]}
                  for i in range(1, 50)],
+        "special_top": sorted(special.items(), key=lambda kv: -kv[1])[:8],
         "hottest": sorted(freq.items(), key=lambda kv: -kv[1])[:8],
         "coldest": sorted(freq.items(), key=lambda kv: kv[1])[:8],
         "longest_omission": sorted(omission.items(), key=lambda kv: -kv[1])[:8],
     }
 
 
+def chi2_pvalue(chi2, df):
+    """Upper-tail p-value via regularized incomplete gamma (series/CF)."""
+    import math
+    a = df / 2.0
+    x = chi2 / 2.0
+    if x < a + 1:
+        # series for P(a,x)
+        term = 1.0 / a
+        total = term
+        n = 1
+        while n < 500:
+            term *= x / (a + n)
+            total += term
+            if abs(term) < abs(total) * 1e-12:
+                break
+            n += 1
+        p_lower = total * math.exp(-x + a * math.log(x) - math.lgamma(a))
+        return max(0.0, min(1.0, 1 - p_lower))
+    # continued fraction for Q(a,x)
+    tiny = 1e-300
+    b = x + 1 - a
+    c = 1 / tiny
+    d = 1 / b
+    h = d
+    for i in range(1, 500):
+        an = -i * (i - a)
+        b += 2
+        d = an * d + b
+        if abs(d) < tiny:
+            d = tiny
+        c = b + an / c
+        if abs(c) < tiny:
+            c = tiny
+        d = 1 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1) < 1e-12:
+            break
+    return max(0.0, min(1.0, math.exp(-x + a * math.log(x) - math.lgamma(a)) * h))
+
+
+def structure(rows):
+    n = len(rows)
+    odd_dist = [0] * 7
+    big_dist = [0] * 7
+    sums = []
+    consec = 0
+    zones = [0.0] * 5
+    all_le31 = 0
+    for r in rows:
+        ms = sorted(r["mains"])
+        odd_dist[sum(1 for m in ms if m % 2)] += 1
+        big_dist[sum(1 for m in ms if m >= 25)] += 1
+        sums.append(sum(ms))
+        if any(ms[i + 1] - ms[i] == 1 for i in range(5)):
+            consec += 1
+        for m in ms:
+            zones[min((m - 1) // 10, 4)] += 1
+        if ms[-1] <= 31:
+            all_le31 += 1
+    buckets = []
+    for lo in range(21, 271, 30):
+        buckets.append({"range": f"{lo}-{lo + 29}",
+                        "count": sum(1 for x in sums if lo <= x <= lo + 29)})
+    return {
+        "draws": n,
+        "odd_dist": odd_dist,
+        "big_dist": big_dist,
+        "sum_mean": round(sum(sums) / n, 1) if n else 0,
+        "sum_min": min(sums) if sums else 0,
+        "sum_max": max(sums) if sums else 0,
+        "sum_buckets": buckets,
+        "consec_rate": round(consec / n * 100, 1) if n else 0,
+        "zone_avg": [round(z / n, 2) for z in zones] if n else zones,
+        "all_le31": all_le31,
+    }
+
+
+def hot_backtest(rows, lookback):
+    n = len(rows)
+    if n <= lookback:
+        return {"lookback": lookback, "draws": 0, "avg_hits": 0}
+    hits = 0
+    for t in range(lookback, n):
+        freq = {}
+        for r in rows[t - lookback:t]:
+            for m in r["mains"]:
+                freq[m] = freq.get(m, 0) + 1
+        top6 = sorted(range(1, 50), key=lambda x: (-freq.get(x, 0), x))[:6]
+        hits += len(set(top6) & set(rows[t]["mains"]))
+    return {"lookback": lookback, "draws": n - lookback,
+            "avg_hits": round(hits / (n - lookback), 3)}
+
+
+def era_history(all_records):
+    """Era pool counts + era-adjusted chi-square over the full history."""
+    import sys
+    sys.path.insert(0, str(HOME / "workspace/marksix"))
+    import engine as ms_engine
+    pools = {}
+    observed = {i: 0 for i in range(1, 50)}
+    expected = {i: 0.0 for i in range(1, 50)}
+    for r in all_records:
+        pool = ms_engine.pool_size(r["issue"], r["date"] or None)
+        pools[pool] = pools.get(pool, 0) + 1
+        for m in r["mains"]:
+            observed[m] += 1
+        for i in range(1, pool + 1):
+            expected[i] += 6 / pool
+    chi2 = sum((observed[i] - expected[i]) ** 2 / expected[i]
+               for i in range(1, 50) if expected[i] > 0)
+    return {
+        "pools": [{"pool": p, "draws": pools[p]} for p in sorted(pools)],
+        "chi_square_df48": round(chi2, 1),
+        "p_value": round(chi2_pvalue(chi2, 48), 3),
+    }
+
+
+def seven_detail(pending7_numbers):
+    """Per-number angle table for the pending seven, from engine7 itself."""
+    import sys
+    sys.path.insert(0, str(HOME / "workspace/marksix"))
+    import engine as ms_engine
+    import engine7
+    rows = ms_engine.gen5_rows(ms_engine.load_all())
+    ang = engine7.angles(rows)
+    raw = ang["raw"]
+    table = []
+    for x in pending7_numbers:
+        table.append({
+            "n": x,
+            "freq": raw["freq"].get(x, 0),
+            "last50": raw["recent50"].get(x, 0),
+            "omission": raw["omission"].get(x, 0),
+            "special": raw["special"].get(x, 0),
+            "score": round(engine7.base_score(x, ang), 3),
+        })
+    from math import comb
+    probs = []
+    for k in range(7):
+        probs.append({"k": k, "p": round(comb(7, k) * comb(42, 6 - k) / comb(49, 6) * 100, 2)})
+    return {
+        "weights": engine7.WEIGHTS,
+        "table": table,
+        "probs": probs,
+        "expected": 0.857,
+    }
+
+
 def main():
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     ledger7 = json.loads(LEDGER7.read_text(encoding="utf-8"))
-    draws, total_draws = load_draws()
+    draws, total_draws, all_records = load_draws()
     gen5 = [d for d in draws if d["date"] >= GEN5_FROM]
     now = datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
 
@@ -95,6 +251,19 @@ def main():
         "version_history": ledger.get("version_history", []),
         "gen5_stats": stats(gen5),
         "gen5_from": GEN5_FROM,
+        "stats49": stats([d for d in draws if d["date"] >= "2002-07-04"]),
+        "structure_gen5": structure(gen5),
+        "structure49": structure([d for d in draws if d["date"] >= "2002-07-04"]),
+        "randomness": {
+            "gen5_chi2": round(stats(gen5)["chi_square_df48"], 1),
+            "gen5_p": round(chi2_pvalue(stats(gen5)["chi_square_df48"], 48), 3),
+            "hot_backtests": [hot_backtest(gen5, lb) for lb in (20, 30, 50)],
+            "theory": 0.735,
+        },
+        "era_history": era_history(all_records),
+        "history_sample": {"earliest": draws[:6], "latest": draws[-6:][::-1]},
+        "seven_detail": seven_detail((ledger7.get("pending") or {}).get("numbers", [])),
+        "recent20": draws[-20:][::-1],
         "latest_draws": draws[-12:][::-1],
         "total_draws": total_draws,  # full history 1976-2026, merged verified+early, deduped by draw_no
         "definitions": {
