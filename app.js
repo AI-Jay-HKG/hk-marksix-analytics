@@ -72,7 +72,9 @@
   document.getElementById("picks-content").innerHTML =
     '<div class="card"><h2>第 ' + esc(p.for_draw || "—") + " 期推介（" + esc(p.draw_date || "") + "）</h2>" +
     picksHtml +
-    '<p class="muted">產生方式可重現：四組種子 <code>' + esc(p.seed_key || "") + '</code>，七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。</p></div>';
+    '<p class="muted">' + (p.seed_key
+      ? '產生方式可重現：四組種子 <code>' + esc(p.seed_key) + '</code>（v2），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。'
+      : '產生方式：v3 純框架評分推算（全域枚舉計分，冇隨機抽籤），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。') + '</p></div>';
 
   var st = D.gen5_stats || {};
   function pairList(list) {
@@ -107,6 +109,7 @@
   document.getElementById("framework-content").innerHTML =
     '<div class="card"><h2>框架說明（' + esc(D.framework_version || "") + "）</h2>" +
     "<h3>統計基準</h3><p>" + esc(def.baseline || "") + "</p>" +
+    (D.framework_note ? "<h3>版本說明</h3><p>" + esc(D.framework_note) + "</p>" : "") +
     "<h3>四組策略</h3><p>" + esc(def.sets || "") + "</p>" +
     "<h3>七字複式</h3><p>" + esc(def.seven || "") + "</p>" +
     "<h3>覆盤管治</h3><p>" + esc(def.review || "") + "</p>" +

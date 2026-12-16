@@ -1,8 +1,9 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-15 22:24 HKT",
- "framework_version": "marksix v2（第五代攪珠機基準）",
+ "updated_at": "2026-12-16 10:36 HKT",
+ "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
+ "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
  "pending": {
   "for_draw": "26/133",
@@ -43,7 +44,9 @@ window.SITE_DATA = {
   },
   "note": "v2 第五代攪珠機基準推介，26/132 覆盤後生成（基準86期至26/132）。",
   "seed_key": "26/133",
-  "generation": "engine.make_sets(engine.gen5_rows(engine.load_all()), '26/133')  # 86 gen5 draws to 26/132; verified reproducible 2026-12-15"
+  "generation": "engine.make_sets(engine.gen5_rows(engine.load_all()), '26/133')  # 86 gen5 draws to 26/132; verified reproducible 2026-12-15",
+  "framework_version": "v2",
+  "review_note": "26/133 仍以 v2 評分覆盤；26/134 起以 v3 生成"
  },
  "pending7": {
   "for_draw": "26/133",
@@ -572,13 +575,27 @@ window.SITE_DATA = {
  },
  "backtest_baseline": {
   "strategies": {
-   "A_均衡型": 0.636,
-   "B_遺漏型": 0.727,
-   "C_近熱型": 0.764,
-   "D_避熱門型": 0.782
+   "A_均衡型": 0.821,
+   "B_遺漏型": 0.911,
+   "C_近熱型": 0.768,
+   "D_避熱門型": 0.571
   },
   "theory": 0.735,
-  "window": "gen5 era expanding, draws 31-85 (55 draws)"
+  "window": "gen5 era expanding, draws 31-86 (56 draws), v3 scored (A median) vs v2 vs scored-max",
+  "v3_avg_total_hits": 3.071,
+  "v2_avg_total_hits": 2.75,
+  "paired_v3_minus_v2": {
+   "diff": 0.321,
+   "se": 0.202,
+   "z": 1.59
+  },
+  "a_avg_omission": {
+   "v3": 4.1,
+   "scored_max": 15.03,
+   "overall": 6.74
+  },
+  "source": "scored_backtest_v3_2026-12-16.json",
+  "note": "56 期三版差異全部喺噪音範圍（|z|<2），唔聲稱任何版本提高中獎機率"
  },
  "backtest7": {
   "avg_k": 1.0,
@@ -597,6 +614,12 @@ window.SITE_DATA = {
    "date": "2026-12-13",
    "type": "statistical baseline change",
    "change": "統計基準改為第五代攪珠機時代（2026-05-05 起，85 期）。用戶確認未買，26/132 pending 已即時更換為新基準四組（seed_key: 26/132-gen5）。"
+  },
+  {
+   "version": "v3",
+   "date": "2026-12-16",
+   "type": "generation method change (user approved)",
+   "change": "四組生成改為純框架評分（全域枚舉 13,983,816 組合逐一計分，A 組接近中位計分，公式版本 v3-a-median-1），26/134 起生效；26/133 推介維持 v2 生成並按 v2 覆盤。用戶 2026-12-16 批准（「換評分版，A 組改『接近中位』計分」）。56 期三版回測：評分版同 v2 命中差異喺噪音範圍，換版理由係可追溯性同兩邊引擎一致，唔係中獎機率。七字複式生成方法不變。"
   }
  ],
  "gen5_stats": {
@@ -2548,7 +2571,7 @@ window.SITE_DATA = {
  "total_draws": 6099,
  "definitions": {
   "baseline": "統計同推介只用第五代攪珠機時代數據（2026-05-05 起）；1976 年至今全部 6,099 期只作參考。基準期樣本細，頻率偏差屬噪音，已如實披露。",
-  "sets": "每期四組：A 均衡型（奇偶 3、總和適中、分區均衡）、B 遺漏型（平均遺漏達門檻、含遺漏首 8 號碼）、C 近熱型（近 50 期平均達門檻、含近熱首 10 號碼）、D 避熱門型（避開熱門組合特徵）；跨組每對重疊 ≤1、四組合共 ≥22 個不同號碼。",
+  "sets": "每期四組：A 均衡型（奇偶 3、總和適中、分區均衡）、B 遺漏型（平均遺漏達門檻、含遺漏首 8 號碼）、C 近熱型（近 50 期平均達門檻、含近熱首 10 號碼）、D 避熱門型（避開熱門組合特徵）；跨組每對重疊 ≤1、四組合共 ≥22 個不同號碼。生成方法：26/133 及之前用 v2 加權隨機（種子可重現）；26/134 起用 v3 純框架評分——全部組合逐一按框架細則計分，揀最高分嗰組（A 組獎勵接近中位嘅頻率/遺漏/熱度），冇隨機成分，同一數據永遠同一結果。評分只係組織選號，唔提高中獎機率。",
   "seven": "七字複式：多角度評分（長期頻率、近期熱度、遺漏值、配對共現、結構、避熱門）揀 7 個號碼組成 7 注複式（紙上 HK$70）。",
   "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。"
  }
