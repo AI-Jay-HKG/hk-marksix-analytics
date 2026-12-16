@@ -4,7 +4,8 @@
 Sources of truth:
   ~/workspace/goals/goal/hidden_files/ledger.json   (four sets)
   ~/workspace/goals/goal-2/hidden_files/ledger7.json (seven-number)
-  ~/workspace/marksix/draws_compact.json             (draw history)
+  ~/workspace/marksix/draw_results_verified.json     (49-era draw history)
+  ~/workspace/marksix/draw_results_1976_2002.json    (early draw history)
 Statistics use the fifth-generation-machine era only (from 2026-05-05).
 """
 import json

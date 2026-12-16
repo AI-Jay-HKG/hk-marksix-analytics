@@ -1,7 +1,7 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-16 10:36 HKT",
+ "updated_at": "2026-12-16 12:30 HKT",
  "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
  "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
@@ -559,7 +559,32 @@ window.SITE_DATA = {
   "assumed_stake_per_set_hkd": 10,
   "total_staked_hkd": 40,
   "total_returned_hkd": 0,
-  "amounts_note": "紙上假設（每組HK$10），唔代表用戶實際已買"
+  "amounts_note": "紙上假設（每組HK$10），唔代表用戶實際已買",
+  "by_version": {
+   "v2": {
+    "draws_reviewed": 1,
+    "sets_played": 4,
+    "total_hits": 4,
+    "expected_total_hits": 2.939,
+    "total_hits_sd": 1.335,
+    "total_hits_z": 0.795,
+    "prizes_won": 0,
+    "total_staked_hkd": 40,
+    "total_returned_hkd": 0,
+    "draws": "26/132-26/133"
+   },
+   "v3": {
+    "draws_reviewed": 0,
+    "sets_played": 0,
+    "total_hits": 0,
+    "expected_total_hits": 0,
+    "prizes_won": 0,
+    "total_staked_hkd": 0,
+    "total_returned_hkd": 0,
+    "draws": "26/134 起"
+   }
+  },
+  "by_version_note": "累計按生成版本分開（框架 v3 覆盤規則）：v2 至 26/133，v3 由 26/134 起另計；總累計欄位保留全版本合計。2026-12-16 debug 時補上 by_version 結構，數字不變。"
  },
  "cumulative7": {
   "draws_reviewed": 1,
@@ -1861,31 +1886,31 @@ window.SITE_DATA = {
   "pools": [
    {
     "pool": 36,
-    "draws": 663
+    "draws": 727
    },
    {
     "pool": 40,
-    "draws": 409
+    "draws": 437
    },
    {
     "pool": 42,
-    "draws": 205
+    "draws": 219
    },
    {
     "pool": 45,
-    "draws": 604
+    "draws": 645
    },
    {
     "pool": 47,
-    "draws": 757
+    "draws": 662
    },
    {
     "pool": 49,
-    "draws": 3461
+    "draws": 3409
    }
   ],
-  "chi_square_df48": 66.8,
-  "p_value": 0.037
+  "chi_square_df48": 50.9,
+  "p_value": 0.361
  },
  "history_sample": {
   "earliest": [

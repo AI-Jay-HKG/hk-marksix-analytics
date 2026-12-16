@@ -47,7 +47,8 @@
   if (p7.numbers) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(p7.numbers);
 
   document.getElementById("next-card").innerHTML =
-    "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + esc(p.draw_date || "") + "</strong></p>" +
+    "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + esc(p.draw_date || "") + "</strong>" +
+    (p.framework_version ? " · 框架 " + esc(p.framework_version) + (p.framework_version === "v3" ? " 純評分生成" : " 生成") : "") + "</p>" +
     picksHtml + '<p class="muted">紙上假設每期 HK$110（四組 HK$40 + 七字複式 HK$70）。開獎後覆盤會更新。</p>';
 
   var c = D.cumulative || {}, c7 = D.cumulative7 || {};
@@ -60,7 +61,11 @@
       '<div class="stat"><div class="v">' + c.total_hits + '</div><div class="k">四組總命中</div></div>' +
       '<div class="stat"><div class="v">' + (c.prizes_won || 0) + '</div><div class="k">中獎次數</div></div>' +
       '<div class="stat"><div class="v">' + (c7.total_mains_contained || 0) + '</div><div class="k">七字包含正選總數</div></div></div>' +
-      '<p class="muted">理論期望：每組每期 ' + (c.expected_hits_per_set || 0.735) + ' 個命中；七字每期 ' + (c7.expected_per_draw || 0.857) + ' 個。紙上投注 HK$' + (c.total_staked_hkd || 0) + '，回報 HK$' + (c.total_returned_hkd || 0) + '。</p>';
+      '<p class="muted">理論期望：每組每期 ' + (c.expected_hits_per_set || 0.735) + ' 個命中；七字每期 ' + (c7.expected_per_draw || 0.857) + ' 個。紙上投注 HK$' + (c.total_staked_hkd || 0) + '，回報 HK$' + (c.total_returned_hkd || 0) + '。</p>' +
+      (c.by_version ? '<p class="muted">按版本分開：' + Object.keys(c.by_version).map(function (v) {
+        var b = c.by_version[v] || {};
+        return esc(v) + " 已覆盤 " + (b.draws_reviewed || 0) + " 期、命中 " + (b.total_hits || 0) + " / 期望 " + (b.expected_total_hits || 0);
+      }).join("；") + '。</p>' : "");
   }
   document.getElementById("cumulative-card").innerHTML = cumHtml;
 
