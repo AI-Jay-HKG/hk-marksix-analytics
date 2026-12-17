@@ -1,56 +1,185 @@
 window.SITE_DATA = {
  "site_title": "香港六合彩量化分析系統",
  "site_subtitle": "HK Mark Six Analytics",
- "updated_at": "2026-12-16 12:40 HKT",
+ "updated_at": "2026-12-17 22:38 HKT",
  "framework_version": "marksix v3（第五代攪珠機基準，26/134 起純評分生成）",
  "framework_note": "框架 v3（2026-12-16 批准）：26/134 起四組以純框架評分推算（全域枚舉計分，A 組接近中位計分，公式 v3-a-median-1，冇隨機抽籤）；26/133 推介由 v2 生成並按 v2 覆盤。七字複式生成方法不變。",
  "honesty": "六合彩每期獨立隨機開獎，頭獎機率 1/13,983,816。任何統計分析都唔可以提高中獎機率；本系統嘅價值係紀律、結構合規同量度覆盤，唔係預測優勢。所有金額均為紙上假設（每期 HK$110），唔係投注建議。",
  "pending": {
-  "for_draw": "26/133",
-  "draw_date": "2026-12-17",
+  "for_draw": "26/134",
+  "draw_date": "2026-12-19",
   "sets": {
    "A_均衡型": [
-    12,
-    18,
-    21,
-    34,
-    35,
+    8,
+    15,
+    23,
+    30,
+    32,
     43
    ],
    "B_遺漏型": [
-    13,
-    14,
+    7,
+    16,
     19,
-    21,
-    37,
+    27,
+    29,
     48
    ],
    "C_近熱型": [
-    4,
+    9,
+    11,
     18,
-    23,
-    27,
     28,
+    31,
     47
    ],
    "D_避熱門型": [
-    2,
-    6,
+    1,
     32,
+    34,
     36,
     39,
-    45
+    41
    ]
   },
-  "note": "v2 第五代攪珠機基準推介，26/132 覆盤後生成（基準86期至26/132）。",
-  "seed_key": "26/133",
-  "generation": "engine.make_sets(engine.gen5_rows(engine.load_all()), '26/133')  # 86 gen5 draws to 26/132; verified reproducible 2026-12-15",
-  "framework_version": "v2",
-  "review_note": "26/133 仍以 v2 評分覆盤；26/134 起以 v3 生成"
+  "note": "v3 純框架評分生成（公式 v3-a-median-1），26/133 覆盤後生成（基準87期至26/133）。冇隨機成分、冇種子；重跑驗證 deterministic 一致，verify_sets 全通過，verify_top_scoring 四組全 True。",
+  "seed_key": null,
+  "generation": "engine_scored.make_sets_scored(engine.gen5_rows(engine.load_all()))  # v3-a-median-1; 87 gen5 draws to 26/133",
+  "framework_version": "v3",
+  "scores": {
+   "A_均衡型": {
+    "score": -1.54,
+    "avg_omission": 4.333,
+    "omission_top8_count": 0,
+    "avg_recent50": 5.667,
+    "recent_top10_count": 0,
+    "popular_score": 10,
+    "median_distance_sum": 4.0,
+    "structure": {
+     "odd": 3,
+     "even": 3,
+     "sum": 151,
+     "zones": 5,
+     "consecutive_pairs": 0,
+     "over31": 2,
+     "span": 35
+    }
+   },
+   "B_遺漏型": {
+    "score": 12.42,
+    "avg_omission": 16.667,
+    "omission_top8_count": 5,
+    "avg_recent50": 5.833,
+    "recent_top10_count": 2,
+    "popular_score": 12,
+    "median_distance_sum": 20.166666666666664,
+    "structure": {
+     "odd": 4,
+     "even": 2,
+     "sum": 146,
+     "zones": 4,
+     "consecutive_pairs": 0,
+     "over31": 1,
+     "span": 41
+    }
+   },
+   "C_近熱型": {
+    "score": 15.153809524,
+    "avg_omission": 2.167,
+    "omission_top8_count": 0,
+    "avg_recent50": 10.333,
+    "recent_top10_count": 6,
+    "popular_score": 14,
+    "median_distance_sum": 16.583333333333332,
+    "structure": {
+     "odd": 4,
+     "even": 2,
+     "sum": 144,
+     "zones": 5,
+     "consecutive_pairs": 0,
+     "over31": 1,
+     "span": 38
+    }
+   },
+   "D_避熱門型": {
+    "score": -15.0,
+    "avg_omission": 4.333,
+    "omission_top8_count": 0,
+    "avg_recent50": 4.5,
+    "recent_top10_count": 0,
+    "popular_score": 2,
+    "median_distance_sum": 8.75,
+    "structure": {
+     "odd": 3,
+     "even": 3,
+     "sum": 183,
+     "zones": 3,
+     "consecutive_pairs": 0,
+     "over31": 5,
+     "span": 40
+    }
+   },
+   "_meta": {
+    "formula_version": "v3-a-median-1",
+    "a_mode": "median",
+    "rows_used": 87,
+    "top_omission8": [
+     16,
+     48,
+     19,
+     27,
+     14,
+     21,
+     29,
+     24
+    ],
+    "top_recent10": [
+     9,
+     11,
+     31,
+     4,
+     18,
+     28,
+     29,
+     35,
+     47,
+     7
+    ],
+    "recent_overall_avg": 6.122448979591836,
+    "overall_avg_omission": 5.8979591836734695,
+    "medians": {
+     "freq": 10,
+     "omission": 4,
+     "recent50": 6
+    },
+    "scales": {
+     "freq": 4,
+     "omission": 6,
+     "recent50": 4
+    },
+    "distinct_total": 23,
+    "max_pairwise_overlap": 1
+   },
+   "verify_sets": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "pairwise_overlap_le1": true,
+    "distinct_ge22": true
+   },
+   "verify_top_scoring": {
+    "A_均衡型": true,
+    "B_遺漏型": true,
+    "C_近熱型": true,
+    "D_避熱門型": true
+   },
+   "deterministic_reproducible": true
+  }
  },
  "pending7": {
-  "for_draw": "26/133",
-  "draw_date": "2026-12-17",
+  "for_draw": "26/134",
+  "draw_date": "2026-12-19",
   "numbers": [
    4,
    7,
@@ -61,9 +190,9 @@ window.SITE_DATA = {
    47
   ],
   "stake_hkd": 70,
-  "note": "v2 第五代攪珠機基準推算，26/132 覆盤後生成（基準86期至26/132）。同26/132七字相同：多角度評分最優組合喺加入一期新數據後未變，種子重跑已驗證可重現。",
-  "seed_key": "26/133",
-  "generation": "engine7.pick7(engine.gen5_rows(engine.load_all()), '26/133')  # 86 gen5 draws to 26/132; verified reproducible 2026-12-15"
+  "note": "v2 第五代攪珠機基準推算（七字方法不變），26/133 覆盤後生成（基準87期至26/133）。同26/133七字相同：多角度評分最優組合喺加入一期新數據後未變，種子重跑已驗證可重現。",
+  "seed_key": "26/134",
+  "generation": "engine7.pick7(engine.gen5_rows(engine.load_all()), '26/134')  # 87 gen5 draws to 26/133; verified reproducible 2026-12-17"
  },
  "history": [
   {
@@ -395,6 +524,392 @@ window.SITE_DATA = {
     "mirror": "hklamsir mirror still at 26/131 at review time; 26/132 written locally from official verified result"
    },
    "reviewed_at": "2026-12-15 night HKT"
+  },
+  {
+   "draw": "26/133",
+   "for_draw": "26/133",
+   "date": "2026-12-17",
+   "draw_date": "2026-12-17",
+   "winning": {
+    "mains": [
+     9,
+     35,
+     37,
+     42,
+     44,
+     46
+    ],
+    "extra": 43,
+    "special": 43
+   },
+   "sets": {
+    "A_均衡型": {
+     "numbers": [
+      12,
+      18,
+      21,
+      34,
+      35,
+      43
+     ],
+     "hits": 1,
+     "hit_numbers": [
+      35
+     ],
+     "special_hit": true,
+     "prize_tier": null,
+     "paper_return_hkd": 0
+    },
+    "B_遺漏型": {
+     "numbers": [
+      13,
+      14,
+      19,
+      21,
+      37,
+      48
+     ],
+     "hits": 1,
+     "hit_numbers": [
+      37
+     ],
+     "special_hit": false,
+     "prize_tier": null,
+     "paper_return_hkd": 0
+    },
+    "C_近熱型": {
+     "numbers": [
+      4,
+      18,
+      23,
+      27,
+      28,
+      47
+     ],
+     "hits": 0,
+     "hit_numbers": [],
+     "special_hit": false,
+     "prize_tier": null,
+     "paper_return_hkd": 0
+    },
+    "D_避熱門型": {
+     "numbers": [
+      2,
+      6,
+      32,
+      36,
+      39,
+      45
+     ],
+     "hits": 0,
+     "hit_numbers": [],
+     "special_hit": false,
+     "prize_tier": null,
+     "paper_return_hkd": 0
+    }
+   },
+   "total_hits": 2,
+   "expected_hits": 2.939,
+   "prizes_official": {
+    "頭獎": {
+     "amount": 20322060,
+     "winners": 1.0
+    },
+    "二獎": {
+     "amount": 2216110,
+     "winners": 0.5
+    },
+    "三獎": {
+     "amount": 73410,
+     "winners": 80.5
+    },
+    "四獎": {
+     "amount": 9600,
+     "winners": 146.5
+    },
+    "五獎": {
+     "amount": 640,
+     "winners": 3566.5
+    },
+    "六獎": {
+     "amount": 320,
+     "winners": 4997.0
+    },
+    "七獎": {
+     "amount": 40,
+     "winners": 68788.9
+    }
+   },
+   "total_investment_hkd": 54872970,
+   "paper_staked_hkd": 40,
+   "paper_returned_hkd": 0,
+   "prizes_won": 0,
+   "framework_version": "v2",
+   "summary": "A中1個正選（35）兼中特別號碼43（1+特別不入獎級）、B中1個正選（37）、C同D中0個，全部無獎。紙上假設投注HK$40、回報HK$0。本期總命中2，理論期望2.94；累計（2期，v2）總命中6，期望5.88。",
+   "structural": "結構檢視：無需改方向。定義合規全部通過（B平均遺漏12.67、首8入選4個；C近50平均7.67窄幅過門檻7.65、首10入選4個；D熱門度4；跨組distinct 22）；累計四組z=+0.06、七字z=+0.25，喺噪音範圍；57期變體回測差異細過標準誤。26/134按已批准v3生成。",
+   "structural_detail": {
+    "compliance": {
+     "A_均衡型": {
+      "odd": 3,
+      "sum": 163,
+      "zones": 4,
+      "consecutive_pairs": 1,
+      "over31": 3,
+      "pass": true
+     },
+     "B_遺漏型": {
+      "avg_omission": 12.667,
+      "omission_top8_count": 4,
+      "odd": 4,
+      "sum": 152,
+      "zones": 4,
+      "pass": true
+     },
+     "C_近熱型": {
+      "avg_recent50": 7.667,
+      "threshold_1.25x": 7.653,
+      "margin": 0.014,
+      "recent_top10_count": 4,
+      "odd": 3,
+      "sum": 147,
+      "consecutive_pairs": 1,
+      "pass": true,
+      "note": "窄幅通過：近50總和46，門檻45.92"
+     },
+     "D_避熱門型": {
+      "popular_score": 4,
+      "over31": 4,
+      "max_run": 1,
+      "odd": 2,
+      "sum": 160,
+      "pass": true
+     },
+     "cross_set": {
+      "max_pairwise_overlap": 1,
+      "distinct_numbers": 22,
+      "pass": true,
+      "note": "distinct 22 係最低要求，啱啱達標"
+     },
+     "seven": {
+      "odd": 4,
+      "sum": 174,
+      "zones": 5,
+      "over31": 3,
+      "span": 43,
+      "max_run": 1,
+      "constraints_ok": true,
+      "pair_bonus": 1.04
+     }
+    },
+    "cumulative": {
+     "four_total_hits": 6,
+     "four_expected": 5.878,
+     "four_sd_total": 1.888,
+     "four_z": 0.065,
+     "per_strategy": {
+      "A_均衡型": {
+       "hits": 2,
+       "expected": 1.469,
+       "se": 1.075,
+       "z": 0.494
+      },
+      "B_遺漏型": {
+       "hits": 2,
+       "expected": 1.469,
+       "se": 1.075,
+       "z": 0.494
+      },
+      "C_近熱型": {
+       "hits": 1,
+       "expected": 1.469,
+       "se": 1.075,
+       "z": -0.437
+      },
+      "D_避熱門型": {
+       "hits": 1,
+       "expected": 1.469,
+       "se": 1.075,
+       "z": -0.437
+      }
+     },
+     "seven_mains_contained": 2,
+     "seven_expected": 1.714,
+     "seven_sd": 1.147,
+     "seven_z": 0.249
+    },
+    "backtest_variants": {
+     "four_sets_57draws": {
+      "current_v2": {
+       "avg_total_hits": 3.018,
+       "se_per_draw_mean_total": 0.165,
+       "n": 57,
+       "avgs": {
+        "A_均衡型": 0.842,
+        "B_遺漏型": 0.825,
+        "C_近熱型": 0.702,
+        "D_避熱門型": 0.649
+       },
+       "fails": 0
+      },
+      "B_strict12": {
+       "avg_total_hits": 3.018,
+       "se_per_draw_mean_total": 0.171,
+       "n": 57,
+       "avgs": {
+        "A_均衡型": 0.895,
+        "B_遺漏型": 0.86,
+        "C_近熱型": 0.737,
+        "D_避熱門型": 0.526
+       },
+       "fails": 0
+      },
+      "C_loose1.0": {
+       "avg_total_hits": 3.035,
+       "se_per_draw_mean_total": 0.164,
+       "n": 57,
+       "avgs": {
+        "A_均衡型": 0.877,
+        "B_遺漏型": 0.825,
+        "C_近熱型": 0.702,
+        "D_避熱門型": 0.632
+       },
+       "fails": 0
+      },
+      "C_strict1.5": {
+       "avg_total_hits": 3.123,
+       "se_per_draw_mean_total": 0.164,
+       "n": 57,
+       "avgs": {
+        "A_均衡型": 0.86,
+        "B_遺漏型": 0.789,
+        "C_近熱型": 0.807,
+        "D_避熱門型": 0.667
+       },
+       "fails": 0
+      },
+      "D_no_run_penalty": {
+       "avg_total_hits": 3.018,
+       "se_per_draw_mean_total": 0.157,
+       "n": 57,
+       "avgs": {
+        "A_均衡型": 0.842,
+        "B_遺漏型": 0.825,
+        "C_近熱型": 0.702,
+        "D_避熱門型": 0.649
+       },
+       "fails": 0
+      },
+      "v3_scored": {
+       "avg_total_hits": 3.053,
+       "se_per_draw_mean_total": 0.151,
+       "n": 57,
+       "avgs": {
+        "A_均衡型": 0.807,
+        "B_遺漏型": 0.912,
+        "C_近熱型": 0.772,
+        "D_避熱門型": 0.561
+       }
+      },
+      "random": {
+       "avg_total_hits": 2.912,
+       "se_per_draw_mean_total": 0.214,
+       "n": 57
+      },
+      "paired_vs_current_v2": {
+       "B_strict12": {
+        "diff": 0.0,
+        "se": 0.106,
+        "z": 0.0,
+        "n": 57
+       },
+       "C_loose1.0": {
+        "diff": 0.018,
+        "se": 0.113,
+        "z": 0.15,
+        "n": 57
+       },
+       "C_strict1.5": {
+        "diff": 0.105,
+        "se": 0.165,
+        "z": 0.64,
+        "n": 57
+       },
+       "D_no_run_penalty": {
+        "diff": 0.0,
+        "se": 0.079,
+        "z": 0.0,
+        "n": 57
+       },
+       "v3_scored": {
+        "diff": 0.035,
+        "se": 0.205,
+        "z": 0.17,
+        "n": 57
+       },
+       "random": {
+        "diff": -0.105,
+        "se": 0.251,
+        "z": -0.42,
+        "n": 57
+       }
+      },
+      "window": "gen5 expanding, draws 31-87 (26/077-26/133)"
+     },
+     "seven_47draws": {
+      "current": {
+       "avg_k": 0.957,
+       "se": 0.118,
+       "n": 47,
+       "ge3": 1
+      },
+      "no_pair": {
+       "avg_k": 0.979,
+       "se": 0.116,
+       "n": 47,
+       "ge3": 0
+      },
+      "no_anti_popular": {
+       "avg_k": 0.936,
+       "se": 0.123,
+       "n": 47,
+       "ge3": 1
+      },
+      "recent_heavy": {
+       "avg_k": 0.83,
+       "se": 0.111,
+       "n": 47,
+       "ge3": 0
+      },
+      "omission_heavy": {
+       "avg_k": 1.021,
+       "se": 0.112,
+       "n": 47,
+       "ge3": 1
+      },
+      "random": {
+       "avg_k": 0.957,
+       "se": 0.118,
+       "n": 47,
+       "ge3": 1
+      }
+     },
+     "conclusion": "變體同現行版本差異全部喺噪音範圍：四組配對差最大 C_strict1.5 +0.105/期（標準誤0.165，z+0.64），v3-v2 +0.035（標準誤0.205，z+0.17）；七字 omission_heavy 1.021 對現行0.957，差0.064細過標準誤約0.11。冇實質可重複改善。"
+    },
+    "data_integrity": {
+     "gen5_draws": 87,
+     "chi2_df48": 54.7,
+     "chi2_pre_draw_86": 56.0,
+     "note": "卡方同隨機一致；數據驗證無異常；鏡像覆盤時仍停留26/132，已按官方寫入26/133"
+    },
+    "v3_scoring_verification": "26/133 係 v2 生成，跳過 v3 評分驗證，按 v2 檢視（定義合規以 engine_scored.verify_sets 對生成時86期基準量度，六項全 True）",
+    "direction_decision": "無需改方向：定義合規全部通過；累計偏離喺噪音範圍（四組總命中6對期望5.88，z=+0.06；每組 z 介乎 -0.44 至 +0.49；七字 z=+0.25，均未超出±2）；57期變體回測同47期七字變體回測差異全部細過標準誤；D組今期無獎，派彩注數校準樣本仍不足；基準無變化（第五代時代87期，χ²=54.7，df=48）。未達證據門檻，唔提出方向變更建議，26/134 按已批准 v3 生成。"
+   },
+   "sources": {
+    "primary": "HKJC official results page https://bet.hkjc.com/ch/marksix/results (live check 2026-12-17 night)",
+    "second": "marksixinfo 26/133 page (numbers, all prize amounts/winners and total investment matched official)",
+    "mirror": "hklamsir mirror still at 26/132 at review time; 26/133 written locally from official verified result"
+   },
+   "reviewed_at": "2026-12-17 night HKT"
   }
  ],
  "history7": [
@@ -507,69 +1022,174 @@ window.SITE_DATA = {
     "mirror": "hklamsir mirror still at 26/131 at review time; 26/132 written locally from official verified result"
    },
    "reviewed_at": "2026-12-15 night HKT"
+  },
+  {
+   "draw": "26/133",
+   "for_draw": "26/133",
+   "date": "2026-12-17",
+   "draw_date": "2026-12-17",
+   "winning": {
+    "mains": [
+     9,
+     35,
+     37,
+     42,
+     44,
+     46
+    ],
+    "extra": 43,
+    "special": 43
+   },
+   "numbers": [
+    4,
+    7,
+    11,
+    28,
+    35,
+    42,
+    47
+   ],
+   "mains_contained": 2,
+   "special_contained": false,
+   "tiers": {},
+   "paper_staked_hkd": 70,
+   "paper_returned_hkd": 0,
+   "prizes_won": 0,
+   "expected_mains": 0.857,
+   "z": 1.409,
+   "sd": 0.811,
+   "framework_version": "v2",
+   "summary": "七字複式包含2個正選（35、42）、冇特別號碼，7注全部無獎（包含2個嘅理論機率16.8%）。紙上假設投注HK$70、回報HK$0。累計包含正選2，期望1.714。",
+   "structural": "結構檢視：七字約束全部通過（奇偶4:3、五區全覆蓋、和值174、>31有3個、跨度43、無三連）；累計z=+0.25喺噪音範圍；47期權重變體回測差異細過標準誤（現行0.957±0.118，隨機0.957±0.118）。無需改方向，26/134繼續用現行七字方法。",
+   "structural_detail": {
+    "compliance": {
+     "odd": 4,
+     "sum": 174,
+     "zones": 5,
+     "over31": 3,
+     "span": 43,
+     "max_run": 1,
+     "constraints_ok": true,
+     "pair_bonus": 1.04
+    },
+    "angle_scores_pre_draw": {
+     "4": 0.199,
+     "7": 0.406,
+     "11": 1.05,
+     "28": 0.332,
+     "35": 0.221,
+     "42": 0.071,
+     "47": 0.654
+    },
+    "backtest_variants_47draws": {
+     "current": {
+      "avg_k": 0.957,
+      "se": 0.118,
+      "n": 47,
+      "ge3": 1
+     },
+     "no_pair": {
+      "avg_k": 0.979,
+      "se": 0.116,
+      "n": 47,
+      "ge3": 0
+     },
+     "no_anti_popular": {
+      "avg_k": 0.936,
+      "se": 0.123,
+      "n": 47,
+      "ge3": 1
+     },
+     "recent_heavy": {
+      "avg_k": 0.83,
+      "se": 0.111,
+      "n": 47,
+      "ge3": 0
+     },
+     "omission_heavy": {
+      "avg_k": 1.021,
+      "se": 0.112,
+      "n": 47,
+      "ge3": 1
+     },
+     "random": {
+      "avg_k": 0.957,
+      "se": 0.118,
+      "n": 47,
+      "ge3": 1
+     }
+    },
+    "direction_decision": "無需改方向，未達證據門檻"
+   },
+   "sources": {
+    "primary": "HKJC official results page https://bet.hkjc.com/ch/marksix/results (live check 2026-12-17 night)",
+    "second": "marksixinfo 26/133 page (numbers, all prize amounts/winners and total investment matched official)",
+    "mirror": "hklamsir mirror still at 26/132 at review time; 26/133 written locally from official verified result"
+   },
+   "reviewed_at": "2026-12-17 night HKT"
   }
  ],
  "cumulative": {
-  "draws_reviewed": 1,
-  "sets_played": 4,
-  "total_hits": 4,
+  "draws_reviewed": 2,
+  "sets_played": 8,
+  "total_hits": 6,
   "expected_hits_per_set": 0.735,
-  "expected_total_hits": 2.939,
-  "total_hits_sd": 1.335,
-  "total_hits_z": 0.795,
+  "expected_total_hits": 5.878,
+  "total_hits_sd": 1.888,
+  "total_hits_z": 0.065,
   "by_strategy": {
    "A_均衡型": {
-    "draws": 1,
-    "hits": 1,
-    "expected": 0.735,
-    "se": 0.76,
-    "z": 0.349,
+    "draws": 2,
+    "hits": 2,
+    "expected": 1.469,
+    "se": 1.075,
+    "z": 0.494,
     "prizes_won": 0,
     "paper_returned_hkd": 0
    },
    "B_遺漏型": {
-    "draws": 1,
-    "hits": 1,
-    "expected": 0.735,
-    "se": 0.76,
-    "z": 0.349,
+    "draws": 2,
+    "hits": 2,
+    "expected": 1.469,
+    "se": 1.075,
+    "z": 0.494,
     "prizes_won": 0,
     "paper_returned_hkd": 0
    },
    "C_近熱型": {
-    "draws": 1,
+    "draws": 2,
     "hits": 1,
-    "expected": 0.735,
-    "se": 0.76,
-    "z": 0.349,
+    "expected": 1.469,
+    "se": 1.075,
+    "z": -0.437,
     "prizes_won": 0,
     "paper_returned_hkd": 0
    },
    "D_避熱門型": {
-    "draws": 1,
+    "draws": 2,
     "hits": 1,
-    "expected": 0.735,
-    "se": 0.76,
-    "z": 0.349,
+    "expected": 1.469,
+    "se": 1.075,
+    "z": -0.437,
     "prizes_won": 0,
     "paper_returned_hkd": 0
    }
   },
   "prizes_won": 0,
   "assumed_stake_per_set_hkd": 10,
-  "total_staked_hkd": 40,
+  "total_staked_hkd": 80,
   "total_returned_hkd": 0,
   "amounts_note": "紙上假設（每組HK$10），唔代表用戶實際已買",
   "by_version": {
    "v2": {
-    "draws_reviewed": 1,
-    "sets_played": 4,
-    "total_hits": 4,
-    "expected_total_hits": 2.939,
-    "total_hits_sd": 1.335,
-    "total_hits_z": 0.795,
+    "draws_reviewed": 2,
+    "sets_played": 8,
+    "total_hits": 6,
+    "expected_total_hits": 5.878,
+    "total_hits_sd": 1.888,
+    "total_hits_z": 0.065,
     "prizes_won": 0,
-    "total_staked_hkd": 40,
+    "total_staked_hkd": 80,
     "total_returned_hkd": 0,
     "draws": "26/132-26/133"
    },
@@ -584,16 +1204,17 @@ window.SITE_DATA = {
     "draws": "26/134 起"
    }
   },
-  "by_version_note": "累計按生成版本分開（框架 v3 覆盤規則）：v2 至 26/133，v3 由 26/134 起另計；總累計欄位保留全版本合計。2026-12-16 debug 時補上 by_version 結構，數字不變。"
+  "by_version_note": "累計按生成版本分開（框架 v3 覆盤規則）：v2 至 26/133（已完成2期），v3 由 26/134 起另計；總累計欄位保留全版本合計。"
  },
  "cumulative7": {
-  "draws_reviewed": 1,
-  "total_mains_contained": 0,
+  "draws_reviewed": 2,
+  "total_mains_contained": 2,
   "expected_per_draw": 0.857,
-  "expected_total": 0.857,
+  "expected_total": 1.714,
   "sd_per_draw": 0.811,
-  "z": -1.057,
-  "total_staked_hkd": 70,
+  "sd_total": 1.147,
+  "z": 0.249,
+  "total_staked_hkd": 140,
   "total_returned_hkd": 0,
   "prizes_won": 0,
   "amounts_note": "紙上假設（每期HK$70），唔代表用戶實際已買"
@@ -648,30 +1269,30 @@ window.SITE_DATA = {
   }
  ],
  "gen5_stats": {
-  "draws": 86,
-  "expected_per_number": 10.53,
-  "chi_square_df48": 56.0,
+  "draws": 87,
+  "expected_per_number": 10.65,
+  "chi_square_df48": 54.7,
   "freq": [
    {
     "n": 1,
     "count": 10,
-    "omission": 5,
-    "last50": 5,
+    "omission": 6,
+    "last50": 4,
     "last30": 2,
     "special": 1
    },
    {
     "n": 2,
     "count": 12,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
-    "last30": 5,
+    "last30": 4,
     "special": 0
    },
    {
     "n": 3,
     "count": 8,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
     "last30": 5,
     "special": 1
@@ -679,7 +1300,7 @@ window.SITE_DATA = {
    {
     "n": 4,
     "count": 14,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 5,
     "special": 1
@@ -687,7 +1308,7 @@ window.SITE_DATA = {
    {
     "n": 5,
     "count": 14,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 2
@@ -695,7 +1316,7 @@ window.SITE_DATA = {
    {
     "n": 6,
     "count": 6,
-    "omission": 5,
+    "omission": 6,
     "last50": 2,
     "last30": 1,
     "special": 0
@@ -703,31 +1324,31 @@ window.SITE_DATA = {
    {
     "n": 7,
     "count": 21,
-    "omission": 10,
-    "last50": 9,
+    "omission": 11,
+    "last50": 8,
     "last30": 3,
     "special": 1
    },
    {
     "n": 8,
     "count": 10,
-    "omission": 3,
+    "omission": 4,
     "last50": 8,
     "last30": 5,
     "special": 5
    },
    {
     "n": 9,
-    "count": 14,
-    "omission": 6,
-    "last50": 11,
-    "last30": 4,
+    "count": 15,
+    "omission": 0,
+    "last50": 12,
+    "last30": 5,
     "special": 1
    },
    {
     "n": 10,
     "count": 10,
-    "omission": 5,
+    "omission": 6,
     "last50": 4,
     "last30": 3,
     "special": 1
@@ -735,7 +1356,7 @@ window.SITE_DATA = {
    {
     "n": 11,
     "count": 16,
-    "omission": 2,
+    "omission": 3,
     "last50": 12,
     "last30": 8,
     "special": 4
@@ -743,7 +1364,7 @@ window.SITE_DATA = {
    {
     "n": 12,
     "count": 12,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 0
@@ -751,7 +1372,7 @@ window.SITE_DATA = {
    {
     "n": 13,
     "count": 7,
-    "omission": 1,
+    "omission": 2,
     "last50": 5,
     "last30": 3,
     "special": 5
@@ -759,7 +1380,7 @@ window.SITE_DATA = {
    {
     "n": 14,
     "count": 11,
-    "omission": 14,
+    "omission": 15,
     "last50": 4,
     "last30": 2,
     "special": 1
@@ -767,7 +1388,7 @@ window.SITE_DATA = {
    {
     "n": 15,
     "count": 9,
-    "omission": 2,
+    "omission": 3,
     "last50": 4,
     "last30": 3,
     "special": 0
@@ -775,15 +1396,15 @@ window.SITE_DATA = {
    {
     "n": 16,
     "count": 9,
-    "omission": 19,
-    "last50": 4,
+    "omission": 20,
+    "last50": 3,
     "last30": 1,
     "special": 1
    },
    {
     "n": 17,
     "count": 12,
-    "omission": 5,
+    "omission": 6,
     "last50": 7,
     "last30": 5,
     "special": 1
@@ -791,7 +1412,7 @@ window.SITE_DATA = {
    {
     "n": 18,
     "count": 14,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 6,
     "special": 0
@@ -799,7 +1420,7 @@ window.SITE_DATA = {
    {
     "n": 19,
     "count": 10,
-    "omission": 16,
+    "omission": 17,
     "last50": 5,
     "last30": 2,
     "special": 4
@@ -807,7 +1428,7 @@ window.SITE_DATA = {
    {
     "n": 20,
     "count": 12,
-    "omission": 8,
+    "omission": 9,
     "last50": 4,
     "last30": 4,
     "special": 3
@@ -815,7 +1436,7 @@ window.SITE_DATA = {
    {
     "n": 21,
     "count": 10,
-    "omission": 14,
+    "omission": 15,
     "last50": 5,
     "last30": 4,
     "special": 2
@@ -823,15 +1444,15 @@ window.SITE_DATA = {
    {
     "n": 22,
     "count": 6,
-    "omission": 7,
-    "last50": 4,
+    "omission": 8,
+    "last50": 3,
     "last30": 2,
     "special": 1
    },
    {
     "n": 23,
     "count": 9,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 3
@@ -839,7 +1460,7 @@ window.SITE_DATA = {
    {
     "n": 24,
     "count": 7,
-    "omission": 12,
+    "omission": 13,
     "last50": 7,
     "last30": 4,
     "special": 1
@@ -847,7 +1468,7 @@ window.SITE_DATA = {
    {
     "n": 25,
     "count": 12,
-    "omission": 2,
+    "omission": 3,
     "last50": 8,
     "last30": 4,
     "special": 0
@@ -855,7 +1476,7 @@ window.SITE_DATA = {
    {
     "n": 26,
     "count": 13,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 0
@@ -863,7 +1484,7 @@ window.SITE_DATA = {
    {
     "n": 27,
     "count": 8,
-    "omission": 16,
+    "omission": 17,
     "last50": 4,
     "last30": 2,
     "special": 3
@@ -871,7 +1492,7 @@ window.SITE_DATA = {
    {
     "n": 28,
     "count": 13,
-    "omission": 2,
+    "omission": 3,
     "last50": 9,
     "last30": 6,
     "special": 4
@@ -879,7 +1500,7 @@ window.SITE_DATA = {
    {
     "n": 29,
     "count": 12,
-    "omission": 14,
+    "omission": 15,
     "last50": 9,
     "last30": 6,
     "special": 3
@@ -887,7 +1508,7 @@ window.SITE_DATA = {
    {
     "n": 30,
     "count": 10,
-    "omission": 10,
+    "omission": 11,
     "last50": 6,
     "last30": 2,
     "special": 1
@@ -895,7 +1516,7 @@ window.SITE_DATA = {
    {
     "n": 31,
     "count": 17,
-    "omission": 2,
+    "omission": 3,
     "last50": 11,
     "last30": 5,
     "special": 3
@@ -903,15 +1524,15 @@ window.SITE_DATA = {
    {
     "n": 32,
     "count": 10,
-    "omission": 2,
-    "last50": 5,
+    "omission": 3,
+    "last50": 4,
     "last30": 2,
     "special": 0
    },
    {
     "n": 33,
     "count": 9,
-    "omission": 6,
+    "omission": 7,
     "last50": 7,
     "last30": 3,
     "special": 1
@@ -919,39 +1540,39 @@ window.SITE_DATA = {
    {
     "n": 34,
     "count": 15,
-    "omission": 3,
+    "omission": 4,
     "last50": 7,
-    "last30": 5,
+    "last30": 4,
     "special": 3
    },
    {
     "n": 35,
-    "count": 12,
-    "omission": 3,
-    "last50": 8,
+    "count": 13,
+    "omission": 0,
+    "last50": 9,
     "last30": 5,
     "special": 2
    },
    {
     "n": 36,
     "count": 6,
-    "omission": 1,
+    "omission": 2,
     "last50": 4,
     "last30": 3,
     "special": 2
    },
    {
     "n": 37,
-    "count": 9,
-    "omission": 12,
+    "count": 10,
+    "omission": 0,
     "last50": 4,
-    "last30": 3,
+    "last30": 4,
     "special": 0
    },
    {
     "n": 38,
     "count": 5,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 2,
     "special": 3
@@ -959,7 +1580,7 @@ window.SITE_DATA = {
    {
     "n": 39,
     "count": 5,
-    "omission": 1,
+    "omission": 2,
     "last50": 3,
     "last30": 2,
     "special": 0
@@ -967,7 +1588,7 @@ window.SITE_DATA = {
    {
     "n": 40,
     "count": 12,
-    "omission": 4,
+    "omission": 5,
     "last50": 7,
     "last30": 4,
     "special": 2
@@ -975,55 +1596,55 @@ window.SITE_DATA = {
    {
     "n": 41,
     "count": 12,
-    "omission": 8,
+    "omission": 9,
     "last50": 5,
     "last30": 2,
     "special": 2
    },
    {
     "n": 42,
-    "count": 9,
-    "omission": 6,
-    "last50": 6,
-    "last30": 5,
+    "count": 10,
+    "omission": 0,
+    "last50": 7,
+    "last30": 6,
     "special": 2
    },
    {
     "n": 43,
     "count": 10,
-    "omission": 3,
+    "omission": 4,
     "last50": 6,
-    "last30": 5,
-    "special": 2
+    "last30": 4,
+    "special": 3
    },
    {
     "n": 44,
-    "count": 6,
-    "omission": 18,
-    "last50": 4,
-    "last30": 3,
+    "count": 7,
+    "omission": 0,
+    "last50": 5,
+    "last30": 4,
     "special": 3
    },
    {
     "n": 45,
     "count": 11,
-    "omission": 0,
+    "omission": 1,
     "last50": 8,
-    "last30": 5,
+    "last30": 4,
     "special": 0
    },
    {
     "n": 46,
-    "count": 7,
+    "count": 8,
     "omission": 0,
-    "last50": 4,
+    "last50": 5,
     "last30": 3,
     "special": 4
    },
    {
     "n": 47,
     "count": 18,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 6,
     "special": 2
@@ -1031,7 +1652,7 @@ window.SITE_DATA = {
    {
     "n": 48,
     "count": 7,
-    "omission": 19,
+    "omission": 20,
     "last50": 6,
     "last30": 2,
     "special": 3
@@ -1039,7 +1660,7 @@ window.SITE_DATA = {
    {
     "n": 49,
     "count": 5,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 2,
     "special": 2
@@ -1097,6 +1718,10 @@ window.SITE_DATA = {
     16
    ],
    [
+    9,
+    15
+   ],
+   [
     34,
     15
    ],
@@ -1106,10 +1731,6 @@ window.SITE_DATA = {
    ],
    [
     5,
-    14
-   ],
-   [
-    9,
     14
    ]
   ],
@@ -1139,75 +1760,75 @@ window.SITE_DATA = {
     6
    ],
    [
-    44,
-    6
+    13,
+    7
    ],
    [
-    13,
+    24,
     7
    ]
   ],
   "longest_omission": [
    [
     16,
-    19
+    20
    ],
    [
     48,
-    19
-   ],
-   [
-    44,
-    18
+    20
    ],
    [
     19,
-    16
+    17
    ],
    [
     27,
-    16
+    17
    ],
    [
     14,
-    14
+    15
    ],
    [
     21,
-    14
+    15
    ],
    [
     29,
-    14
+    15
+   ],
+   [
+    24,
+    13
    ]
   ]
  },
  "gen5_from": "2026-05-05",
  "stats49": {
-  "draws": 3409,
-  "expected_per_number": 417.43,
+  "draws": 3410,
+  "expected_per_number": 417.55,
   "chi_square_df48": 43.1,
   "freq": [
    {
     "n": 1,
     "count": 434,
-    "omission": 5,
-    "last50": 5,
+    "omission": 6,
+    "last50": 4,
     "last30": 2,
     "special": 66
    },
    {
     "n": 2,
     "count": 422,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
-    "last30": 5,
+    "last30": 4,
     "special": 78
    },
    {
     "n": 3,
     "count": 404,
-    "omission": 5,
+    "omission": 6,
     "last50": 6,
     "last30": 5,
     "special": 64
@@ -1215,7 +1836,7 @@ window.SITE_DATA = {
    {
     "n": 4,
     "count": 429,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 5,
     "special": 74
@@ -1223,7 +1844,7 @@ window.SITE_DATA = {
    {
     "n": 5,
     "count": 394,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 72
@@ -1231,7 +1852,7 @@ window.SITE_DATA = {
    {
     "n": 6,
     "count": 418,
-    "omission": 5,
+    "omission": 6,
     "last50": 2,
     "last30": 1,
     "special": 78
@@ -1239,31 +1860,31 @@ window.SITE_DATA = {
    {
     "n": 7,
     "count": 428,
-    "omission": 10,
-    "last50": 9,
+    "omission": 11,
+    "last50": 8,
     "last30": 3,
     "special": 84
    },
    {
     "n": 8,
     "count": 404,
-    "omission": 3,
+    "omission": 4,
     "last50": 8,
     "last30": 5,
     "special": 85
    },
    {
     "n": 9,
-    "count": 447,
-    "omission": 6,
-    "last50": 11,
-    "last30": 4,
+    "count": 448,
+    "omission": 0,
+    "last50": 12,
+    "last30": 5,
     "special": 51
    },
    {
     "n": 10,
     "count": 415,
-    "omission": 5,
+    "omission": 6,
     "last50": 4,
     "last30": 3,
     "special": 84
@@ -1271,7 +1892,7 @@ window.SITE_DATA = {
    {
     "n": 11,
     "count": 427,
-    "omission": 2,
+    "omission": 3,
     "last50": 12,
     "last30": 8,
     "special": 69
@@ -1279,7 +1900,7 @@ window.SITE_DATA = {
    {
     "n": 12,
     "count": 430,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 70
@@ -1287,7 +1908,7 @@ window.SITE_DATA = {
    {
     "n": 13,
     "count": 422,
-    "omission": 1,
+    "omission": 2,
     "last50": 5,
     "last30": 3,
     "special": 90
@@ -1295,7 +1916,7 @@ window.SITE_DATA = {
    {
     "n": 14,
     "count": 418,
-    "omission": 14,
+    "omission": 15,
     "last50": 4,
     "last30": 2,
     "special": 79
@@ -1303,7 +1924,7 @@ window.SITE_DATA = {
    {
     "n": 15,
     "count": 405,
-    "omission": 2,
+    "omission": 3,
     "last50": 4,
     "last30": 3,
     "special": 70
@@ -1311,15 +1932,15 @@ window.SITE_DATA = {
    {
     "n": 16,
     "count": 422,
-    "omission": 19,
-    "last50": 4,
+    "omission": 20,
+    "last50": 3,
     "last30": 1,
     "special": 48
    },
    {
     "n": 17,
     "count": 412,
-    "omission": 5,
+    "omission": 6,
     "last50": 7,
     "last30": 5,
     "special": 69
@@ -1327,7 +1948,7 @@ window.SITE_DATA = {
    {
     "n": 18,
     "count": 436,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 6,
     "special": 61
@@ -1335,7 +1956,7 @@ window.SITE_DATA = {
    {
     "n": 19,
     "count": 379,
-    "omission": 16,
+    "omission": 17,
     "last50": 5,
     "last30": 2,
     "special": 72
@@ -1343,7 +1964,7 @@ window.SITE_DATA = {
    {
     "n": 20,
     "count": 428,
-    "omission": 8,
+    "omission": 9,
     "last50": 4,
     "last30": 4,
     "special": 72
@@ -1351,7 +1972,7 @@ window.SITE_DATA = {
    {
     "n": 21,
     "count": 434,
-    "omission": 14,
+    "omission": 15,
     "last50": 5,
     "last30": 4,
     "special": 61
@@ -1359,15 +1980,15 @@ window.SITE_DATA = {
    {
     "n": 22,
     "count": 450,
-    "omission": 7,
-    "last50": 4,
+    "omission": 8,
+    "last50": 3,
     "last30": 2,
     "special": 60
    },
    {
     "n": 23,
     "count": 395,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 65
@@ -1375,7 +1996,7 @@ window.SITE_DATA = {
    {
     "n": 24,
     "count": 441,
-    "omission": 12,
+    "omission": 13,
     "last50": 7,
     "last30": 4,
     "special": 78
@@ -1383,7 +2004,7 @@ window.SITE_DATA = {
    {
     "n": 25,
     "count": 402,
-    "omission": 2,
+    "omission": 3,
     "last50": 8,
     "last30": 4,
     "special": 57
@@ -1391,7 +2012,7 @@ window.SITE_DATA = {
    {
     "n": 26,
     "count": 405,
-    "omission": 0,
+    "omission": 1,
     "last50": 6,
     "last30": 4,
     "special": 64
@@ -1399,7 +2020,7 @@ window.SITE_DATA = {
    {
     "n": 27,
     "count": 394,
-    "omission": 16,
+    "omission": 17,
     "last50": 4,
     "last30": 2,
     "special": 78
@@ -1407,7 +2028,7 @@ window.SITE_DATA = {
    {
     "n": 28,
     "count": 458,
-    "omission": 2,
+    "omission": 3,
     "last50": 9,
     "last30": 6,
     "special": 53
@@ -1415,7 +2036,7 @@ window.SITE_DATA = {
    {
     "n": 29,
     "count": 414,
-    "omission": 14,
+    "omission": 15,
     "last50": 9,
     "last30": 6,
     "special": 70
@@ -1423,7 +2044,7 @@ window.SITE_DATA = {
    {
     "n": 30,
     "count": 457,
-    "omission": 10,
+    "omission": 11,
     "last50": 6,
     "last30": 2,
     "special": 70
@@ -1431,7 +2052,7 @@ window.SITE_DATA = {
    {
     "n": 31,
     "count": 412,
-    "omission": 2,
+    "omission": 3,
     "last50": 11,
     "last30": 5,
     "special": 62
@@ -1439,15 +2060,15 @@ window.SITE_DATA = {
    {
     "n": 32,
     "count": 436,
-    "omission": 2,
-    "last50": 5,
+    "omission": 3,
+    "last50": 4,
     "last30": 2,
     "special": 56
    },
    {
     "n": 33,
     "count": 429,
-    "omission": 6,
+    "omission": 7,
     "last50": 7,
     "last30": 3,
     "special": 67
@@ -1455,39 +2076,39 @@ window.SITE_DATA = {
    {
     "n": 34,
     "count": 433,
-    "omission": 3,
+    "omission": 4,
     "last50": 7,
-    "last30": 5,
+    "last30": 4,
     "special": 75
    },
    {
     "n": 35,
-    "count": 433,
-    "omission": 3,
-    "last50": 8,
+    "count": 434,
+    "omission": 0,
+    "last50": 9,
     "last30": 5,
     "special": 72
    },
    {
     "n": 36,
     "count": 402,
-    "omission": 1,
+    "omission": 2,
     "last50": 4,
     "last30": 3,
     "special": 72
    },
    {
     "n": 37,
-    "count": 403,
-    "omission": 12,
+    "count": 404,
+    "omission": 0,
     "last50": 4,
-    "last30": 3,
+    "last30": 4,
     "special": 71
    },
    {
     "n": 38,
     "count": 403,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 2,
     "special": 79
@@ -1495,7 +2116,7 @@ window.SITE_DATA = {
    {
     "n": 39,
     "count": 402,
-    "omission": 1,
+    "omission": 2,
     "last50": 3,
     "last30": 2,
     "special": 63
@@ -1503,7 +2124,7 @@ window.SITE_DATA = {
    {
     "n": 40,
     "count": 404,
-    "omission": 4,
+    "omission": 5,
     "last50": 7,
     "last30": 4,
     "special": 74
@@ -1511,55 +2132,55 @@ window.SITE_DATA = {
    {
     "n": 41,
     "count": 379,
-    "omission": 8,
+    "omission": 9,
     "last50": 5,
     "last30": 2,
     "special": 74
    },
    {
     "n": 42,
-    "count": 404,
-    "omission": 6,
-    "last50": 6,
-    "last30": 5,
+    "count": 405,
+    "omission": 0,
+    "last50": 7,
+    "last30": 6,
     "special": 78
    },
    {
     "n": 43,
     "count": 391,
-    "omission": 3,
+    "omission": 4,
     "last50": 6,
-    "last30": 5,
-    "special": 69
+    "last30": 4,
+    "special": 70
    },
    {
     "n": 44,
-    "count": 411,
-    "omission": 18,
-    "last50": 4,
-    "last30": 3,
+    "count": 412,
+    "omission": 0,
+    "last50": 5,
+    "last30": 4,
     "special": 71
    },
    {
     "n": 45,
     "count": 416,
-    "omission": 0,
+    "omission": 1,
     "last50": 8,
-    "last30": 5,
+    "last30": 4,
     "special": 69
    },
    {
     "n": 46,
-    "count": 404,
+    "count": 405,
     "omission": 0,
-    "last50": 4,
+    "last50": 5,
     "last30": 3,
     "special": 72
    },
    {
     "n": 47,
     "count": 403,
-    "omission": 1,
+    "omission": 2,
     "last50": 9,
     "last30": 6,
     "special": 70
@@ -1567,7 +2188,7 @@ window.SITE_DATA = {
    {
     "n": 48,
     "count": 406,
-    "omission": 19,
+    "omission": 20,
     "last50": 6,
     "last30": 2,
     "special": 61
@@ -1575,7 +2196,7 @@ window.SITE_DATA = {
    {
     "n": 49,
     "count": 459,
-    "omission": 6,
+    "omission": 7,
     "last50": 3,
     "last30": 2,
     "special": 62
@@ -1634,7 +2255,7 @@ window.SITE_DATA = {
    ],
    [
     9,
-    447
+    448
    ],
    [
     24,
@@ -1686,45 +2307,45 @@ window.SITE_DATA = {
   "longest_omission": [
    [
     16,
-    19
+    20
    ],
    [
     48,
-    19
-   ],
-   [
-    44,
-    18
+    20
    ],
    [
     19,
-    16
+    17
    ],
    [
     27,
-    16
+    17
    ],
    [
     14,
-    14
+    15
    ],
    [
     21,
-    14
+    15
    ],
    [
     29,
-    14
+    15
+   ],
+   [
+    24,
+    13
    ]
   ]
  },
  "structure_gen5": {
-  "draws": 86,
+  "draws": 87,
   "odd_dist": [
    0,
    5,
    15,
-   29,
+   30,
    28,
    8,
    1
@@ -1735,10 +2356,10 @@ window.SITE_DATA = {
    17,
    22,
    24,
-   9,
+   10,
    0
   ],
-  "sum_mean": 142.8,
+  "sum_mean": 143.6,
   "sum_min": 39,
   "sum_max": 218,
   "sum_buckets": [
@@ -1768,7 +2389,7 @@ window.SITE_DATA = {
    },
    {
     "range": "201-230",
-    "count": 7
+    "count": 8
    },
    {
     "range": "231-260",
@@ -1779,23 +2400,23 @@ window.SITE_DATA = {
     "count": 0
    }
   ],
-  "consec_rate": 52.3,
+  "consec_rate": 51.7,
   "zone_avg": [
    1.38,
-   1.3,
-   1.16,
-   1.16,
-   0.99
+   1.29,
+   1.15,
+   1.17,
+   1.01
   ],
   "all_le31": 13
  },
  "structure49": {
-  "draws": 3409,
+  "draws": 3410,
   "odd_dist": [
    33,
    268,
    800,
-   1150,
+   1151,
    822,
    304,
    32
@@ -1806,10 +2427,10 @@ window.SITE_DATA = {
    732,
    1154,
    873,
-   283,
+   284,
    39
   ],
-  "sum_mean": 149.3,
+  "sum_mean": 149.4,
   "sum_min": 27,
   "sum_max": 258,
   "sum_buckets": [
@@ -1839,7 +2460,7 @@ window.SITE_DATA = {
    },
    {
     "range": "201-230",
-    "count": 179
+    "count": 180
    },
    {
     "range": "231-260",
@@ -1861,23 +2482,23 @@ window.SITE_DATA = {
   "all_le31": 202
  },
  "randomness": {
-  "gen5_chi2": 56.0,
-  "gen5_p": 0.2,
+  "gen5_chi2": 54.7,
+  "gen5_p": 0.235,
   "hot_backtests": [
    {
     "lookback": 20,
-    "draws": 66,
-    "avg_hits": 0.924
+    "draws": 67,
+    "avg_hits": 0.91
    },
    {
     "lookback": 30,
-    "draws": 56,
-    "avg_hits": 0.679
+    "draws": 57,
+    "avg_hits": 0.667
    },
    {
     "lookback": 50,
-    "draws": 36,
-    "avg_hits": 0.778
+    "draws": 37,
+    "avg_hits": 0.784
    }
   ],
   "theory": 0.735
@@ -1906,11 +2527,11 @@ window.SITE_DATA = {
    },
    {
     "pool": 49,
-    "draws": 3409
+    "draws": 3410
    }
   ],
-  "chi_square_df48": 50.9,
-  "p_value": 0.361
+  "chi_square_df48": 50.8,
+  "p_value": 0.365
  },
  "history_sample": {
   "earliest": [
@@ -1995,6 +2616,19 @@ window.SITE_DATA = {
   ],
   "latest": [
    {
+    "issue": "26/133",
+    "date": "2026-12-17",
+    "mains": [
+     9,
+     35,
+     37,
+     42,
+     44,
+     46
+    ],
+    "extra": 43
+   },
+   {
     "issue": "26/132",
     "date": "2026-12-15",
     "mains": [
@@ -2058,19 +2692,6 @@ window.SITE_DATA = {
      40
     ],
     "extra": 29
-   },
-   {
-    "issue": "26/127",
-    "date": "2026-12-03",
-    "mains": [
-     1,
-     2,
-     3,
-     6,
-     10,
-     17
-    ],
-    "extra": 46
    }
   ]
  },
@@ -2088,57 +2709,57 @@ window.SITE_DATA = {
     "n": 4,
     "freq": 14,
     "last50": 9,
-    "omission": 1,
+    "omission": 2,
     "special": 1,
-    "score": 0.199
+    "score": 0.083
    },
    {
     "n": 7,
     "freq": 21,
-    "last50": 9,
-    "omission": 10,
+    "last50": 8,
+    "omission": 11,
     "special": 1,
-    "score": 0.406
+    "score": 0.395
    },
    {
     "n": 11,
     "freq": 16,
     "last50": 12,
-    "omission": 2,
+    "omission": 3,
     "special": 4,
-    "score": 1.05
+    "score": 0.919
    },
    {
     "n": 28,
     "freq": 13,
     "last50": 9,
-    "omission": 2,
+    "omission": 3,
     "special": 4,
-    "score": 0.332
+    "score": 0.338
    },
    {
     "n": 35,
-    "freq": 12,
-    "last50": 8,
-    "omission": 3,
+    "freq": 13,
+    "last50": 9,
+    "omission": 0,
     "special": 2,
-    "score": 0.221
+    "score": 0.344
    },
    {
     "n": 42,
-    "freq": 9,
-    "last50": 6,
-    "omission": 6,
+    "freq": 10,
+    "last50": 7,
+    "omission": 0,
     "special": 2,
-    "score": 0.071
+    "score": 0.123
    },
    {
     "n": 47,
     "freq": 18,
     "last50": 9,
-    "omission": 1,
+    "omission": 2,
     "special": 2,
-    "score": 0.654
+    "score": 0.661
    }
   ],
   "probs": [
@@ -2174,6 +2795,19 @@ window.SITE_DATA = {
   "expected": 0.857
  },
  "recent20": [
+  {
+   "issue": "26/133",
+   "date": "2026-12-17",
+   "mains": [
+    9,
+    35,
+    37,
+    42,
+    44,
+    46
+   ],
+   "extra": 43
+  },
   {
    "issue": "26/132",
    "date": "2026-12-15",
@@ -2420,22 +3054,22 @@ window.SITE_DATA = {
     45
    ],
    "extra": 20
-  },
-  {
-   "issue": "26/113",
-   "date": "2026-10-22",
-   "mains": [
-    4,
-    11,
-    12,
-    16,
-    38,
-    48
-   ],
-   "extra": 5
   }
  ],
  "latest_draws": [
+  {
+   "issue": "26/133",
+   "date": "2026-12-17",
+   "mains": [
+    9,
+    35,
+    37,
+    42,
+    44,
+    46
+   ],
+   "extra": 43
+  },
   {
    "issue": "26/132",
    "date": "2026-12-15",
@@ -2578,24 +3212,11 @@ window.SITE_DATA = {
     45
    ],
    "extra": 36
-  },
-  {
-   "issue": "26/121",
-   "date": "2026-11-15",
-   "mains": [
-    2,
-    8,
-    11,
-    35,
-    43,
-    47
-   ],
-   "extra": 48
   }
  ],
- "total_draws": 6099,
+ "total_draws": 6100,
  "definitions": {
-  "baseline": "統計同推介只用第五代攪珠機時代數據（2026-05-05 起）；1976 年至今全部 6,099 期只作參考。基準期樣本細，頻率偏差屬噪音，已如實披露。",
+  "baseline": "統計同推介只用第五代攪珠機時代數據（2026-05-05 起）；1976 年至今全部 6,100 期只作參考。基準期樣本細，頻率偏差屬噪音，已如實披露。",
   "sets": "每期四組：A 均衡型（奇偶 3、總和適中、分區均衡）、B 遺漏型（平均遺漏達門檻、含遺漏首 8 號碼）、C 近熱型（近 50 期平均達門檻、含近熱首 10 號碼）、D 避熱門型（避開熱門組合特徵）；跨組每對重疊 ≤1、四組合共 ≥22 個不同號碼。生成方法：26/133 及之前用 v2 加權隨機（種子可重現）；26/134 起用 v3 純框架評分——全部組合逐一按框架細則計分，揀最高分嗰組（A 組獎勵接近中位嘅頻率/遺漏/熱度），冇隨機成分，同一數據永遠同一結果。評分只係組織選號，唔提高中獎機率。",
   "seven": "七字複式：多角度評分（長期頻率、近期熱度、遺漏值、配對共現、結構、避熱門）揀 7 個號碼組成 7 注複式（紙上 HK$70）。",
   "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。"
