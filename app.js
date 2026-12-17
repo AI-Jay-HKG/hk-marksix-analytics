@@ -89,9 +89,14 @@
     return "<tr><td><span class='dot " + ballColor(f.n) + "'></span>" + f.n + "</td><td class='num'>" + f.count + "</td><td class='num'>" + f.omission + "</td><td class='num'>" + f.last50 + "</td></tr>";
   }).join("");
   document.getElementById("stats-content").innerHTML =
+    '<div class="card"><h2>點睇呢啲數字</h2>' +
+    "<p><strong>遺漏期數</strong>：嗰個號碼已經幾多期冇出過。遺漏長唔代表「到期」會出，每期都係獨立隨機。</p>" +
+    "<p><strong>近 50 期</strong>：最近 50 期出過幾多次，用嚟睇近期熱唔熱。</p>" +
+    "<p><strong>卡方檢定（χ²）</strong>：檢查號碼分佈係咪同「完全隨機」差唔多。結論寫「與隨機一致」，即係見到嘅熱冷偏差唔出奇，唔可以攞嚟預測下一期。</p>" +
+    "<p><strong>期望出現</strong>：如果完全隨機，每個號碼平均應該出幾多次，用嚟同實際次數對照。</p></div>" +
     '<div class="card"><h2>第五代攪珠機時代統計（' + esc(D.gen5_from) + " 起）</h2>" +
     "<p>基準期數 <strong>" + st.draws + "</strong> 期；每個號碼期望出現 " + st.expected_per_number +
-    " 次；卡方檢定 χ² = " + st.chi_square_df48 + "（df=48），與隨機一致——偏差屬小樣本噪音。</p>" +
+    " 次；隨機性檢查（卡方 χ² = " + st.chi_square_df48 + "）結論：與隨機一致——熱冷偏差屬小樣本噪音。</p>" +
     "<p>最熱：" + pairList(st.hottest) + "<br>最冷：" + pairList(st.coldest) + "<br>最長遺漏：" + pairList(st.longest_omission) + "</p>" +
     "<table><tr><th>號碼</th><th class='num'>出現次數</th><th class='num'>遺漏期數</th><th class='num'>近 50 期</th></tr>" + freqRows + "</table>" +
     '<p class="muted">全歷史共 ' + D.total_draws + " 期（1976 年至今）只作參考，唔入統計基準。</p></div>";
