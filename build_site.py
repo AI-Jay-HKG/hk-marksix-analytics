@@ -233,8 +233,9 @@ def seven_detail(pending7_numbers):
                 s = engine7.total_score(cand, ang)
                 if best_swap is None or s > best_swap["score"]:
                     best_swap = {"score": round(s, 4), "out": out_n, "in": in_n}
-    p_prize = (sum(comb(7, k) * comb(42, 6 - k) for k in range(3, 7)) / comb(49, 6)
-               + comb(7, 2) * comb(42, 4) / comb(49, 6) * 5 / 43)
+    # Mark Six prize tiers: 7th prize = 3 mains, 6th = 3 mains + special.
+    # 2 mains + special is NOT a prize, so any-prize = P(>=3 mains contained).
+    p_prize = sum(comb(7, k) * comb(42, 6 - k) for k in range(3, 7)) / comb(49, 6)
     return {
         "weights": engine7.WEIGHTS,
         "table": table,
