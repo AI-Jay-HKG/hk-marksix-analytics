@@ -164,6 +164,14 @@
       "<h3>七字包含正選機率（理論值）</h3>" +
       "<p>期望包含 " + sd.expected + " 個正選；任何 7 個號碼包含全部 6 個正選嘅機率都係 7/13,983,816，角度只係組織覆蓋，唔提高機率。</p>" +
       "<table><tr><th>情況</th><th class='num'>機率</th></tr>" + probRows + "</table></div>";
+    var c7 = D.cumulative7 || {};
+    document.getElementById("picks-content").innerHTML +=
+      '<div class="card"><h2>點解連續冇獎，七字都唔換號？</h2>' +
+      "<p><strong>冇獎係常態</strong>：七字複式每期中獎機會約 <strong>" + sd.prize_prob_pct + "%</strong>（大約 " + sd.expected_wait + " 期先中一次），連續兩期冇獎嘅機率約 <strong>" + sd.no_prize_two_pct + "%</strong>。</p>" +
+      "<p><strong>成績唔差</strong>：已覆盤 " + (c7.draws_reviewed || 0) + " 期合共包含 " + (c7.total_mains_contained || 0) + " 個正選號碼，理論期望係 " + (c7.expected_total || 0) + " 個。</p>" +
+      "<p><strong>唔換號，係因為重新計分後佢仍然最高分</strong>：本期生成時用最新數據重新計分，現行組合總分 <strong>" + sd.set_score + "</strong>；最佳嘅單一換法（將 " + (sd.best_swap || {}).out + " 換做 " + (sd.best_swap || {}).in + "）得 <strong>" + (sd.best_swap || {}).score + "</strong>，仍然低過現行組合。</p>" +
+      "<p><strong>因為「連續冇中」而換號，唔會提高機會</strong>：任何 7 個號碼嘅中獎機會都係同一個 " + sd.prize_prob_pct + "%。框架跟評分走，唔跟連續冇中嘅感覺走。</p>" +
+      "<p><strong>幾時先會變</strong>：數據累積到評分排名真係改變（例如某個號遺漏拉長、熱度消退），下一期生成會自動換號；或者覆盤證據過咗門檻，會提出改方向俾設計者決定。</p></div>";
   }
 
   // ---- 49-era stats card ----

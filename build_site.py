@@ -219,11 +219,32 @@ def seven_detail(pending7_numbers):
     probs = []
     for k in range(7):
         probs.append({"k": k, "p": round(comb(7, k) * comb(42, 6 - k) / comb(49, 6) * 100, 2)})
+    nums = list(pending7_numbers or [])
+    set_score = round(engine7.total_score(nums, ang), 4) if len(nums) == 7 else None
+    best_swap = None
+    if len(nums) == 7:
+        for out_n in nums:
+            for in_n in range(1, 50):
+                if in_n in nums:
+                    continue
+                cand = sorted([x for x in nums if x != out_n] + [in_n])
+                if not engine7.constraints_ok(cand):
+                    continue
+                s = engine7.total_score(cand, ang)
+                if best_swap is None or s > best_swap["score"]:
+                    best_swap = {"score": round(s, 4), "out": out_n, "in": in_n}
+    p_prize = (sum(comb(7, k) * comb(42, 6 - k) for k in range(3, 7)) / comb(49, 6)
+               + comb(7, 2) * comb(42, 4) / comb(49, 6) * 5 / 43)
     return {
         "weights": engine7.WEIGHTS,
         "table": table,
         "probs": probs,
         "expected": 0.857,
+        "set_score": set_score,
+        "best_swap": best_swap,
+        "prize_prob_pct": round(p_prize * 100, 2),
+        "no_prize_two_pct": round((1 - p_prize) ** 2 * 100, 1),
+        "expected_wait": round(1 / p_prize, 1),
     }
 
 
@@ -271,7 +292,7 @@ def main():
         "definitions": {
             "baseline": f"統計同推介只用第五代攪珠機時代數據（2026-05-05 起）；1976 年至今全部 {total_draws:,} 期只作參考。基準期樣本細，頻率偏差屬噪音，已如實披露。",
             "sets": "每期四組：A 均衡型（奇偶 3、總和適中、分區均衡）、B 遺漏型（平均遺漏達門檻、含遺漏首 8 號碼）、C 近熱型（近 50 期平均達門檻、含近熱首 10 號碼）、D 避熱門型（避開熱門組合特徵）；跨組每對重疊 ≤1、四組合共 ≥22 個不同號碼。生成方法：26/133 及之前用 v2 加權隨機（種子可重現）；26/134 起用 v3 純框架評分——全部組合逐一按框架細則計分，揀最高分嗰組（A 組獎勵接近中位嘅頻率/遺漏/熱度），冇隨機成分，同一數據永遠同一結果。評分只係組織選號，唔提高中獎機率。",
-            "seven": "七字複式：多角度評分（長期頻率、近期熱度、遺漏值、配對共現、結構、避熱門）揀 7 個號碼組成 7 注複式（紙上 HK$70）。",
+            "seven": "七字複式：六個角度評分（長期頻率、近期熱度、遺漏值、配對共現、特別號碼頻率、避熱門），再喺結構約束（奇偶 3:4 或 4:3、五區全覆蓋、和值 140–210 等）之內揀最高分嘅 7 個號碼，組成 7 注複式（紙上 HK$70）。",
             "review": "每期開獎後覆盤：逐組命中、累計命中對理論值（連標準誤同 z）、各組結構合規檢查、變體回測、數據完整性；方向變更要證據達門檻加用戶批准，唔自行改版。",
         },
     }
