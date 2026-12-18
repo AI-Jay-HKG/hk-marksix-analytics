@@ -1,5 +1,18 @@
 (function () {
   var D = window.SITE_DATA || {};
+  function wk(s) {
+    s = String(s == null ? "" : s);
+    var m = s.match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return s;
+    var names = ["日", "一", "二", "三", "四", "五", "六"];
+    var wd = null;
+    if (/T\d{2}:\d{2}/.test(s)) {
+      var t = new Date(s);
+      if (!isNaN(t)) wd = names[new Date(t.getTime() + 8 * 3600 * 1000).getUTCDay()];
+    }
+    if (wd == null) wd = names[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+    return s.replace(m[0], m[0] + "（星期" + wd + "）");
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -23,7 +36,7 @@
   document.getElementById("site-title").textContent = D.site_title || "香港六合彩量化分析系統";
   document.getElementById("site-subtitle").textContent = D.site_subtitle || "HK Mark Six Analytics";
   document.getElementById("framework-badge").textContent = "框架 " + (D.framework_version || "");
-  document.getElementById("updated-at").textContent = "數據更新：" + (D.updated_at || "");
+  document.getElementById("updated-at").textContent = "數據更新：" + wk(D.updated_at || "");
 
   var tabs = document.querySelectorAll(".tab");
   tabs.forEach(function (t) {
@@ -47,7 +60,7 @@
   if (p7.numbers) picksHtml += '<p class="set-name">七字複式（7 注）</p>' + balls(p7.numbers);
 
   document.getElementById("next-card").innerHTML =
-    "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + esc(p.draw_date || "") + "</strong>" +
+    "<h2>下一期推介</h2><p><strong>第 " + esc(p.for_draw || "—") + " 期 · " + wk(esc(p.draw_date || "")) + "</strong>" +
     (p.framework_version ? " · 框架 " + esc(p.framework_version) + (p.framework_version === "v3" ? " 純評分生成" : " 生成") : "") + "</p>" +
     picksHtml + '<p class="muted">紙上假設每期 HK$110（四組 HK$40 + 七字複式 HK$70）。開獎後覆盤會更新。</p>';
 
@@ -71,11 +84,11 @@
 
   document.getElementById("latest-card").innerHTML = "<h2>最近開獎</h2>" +
     (D.latest_draws || []).map(function (d) {
-      return "<p><strong>" + esc(d.issue) + "</strong> · " + esc(d.date) + "</p>" + balls(d.mains, d.extra);
+      return "<p><strong>" + esc(d.issue) + "</strong> · " + wk(esc(d.date)) + "</p>" + balls(d.mains, d.extra);
     }).join("");
 
   document.getElementById("picks-content").innerHTML =
-    '<div class="card"><h2>第 ' + esc(p.for_draw || "—") + " 期推介（" + esc(p.draw_date || "") + "）</h2>" +
+    '<div class="card"><h2>第 ' + esc(p.for_draw || "—") + " 期推介（" + wk(esc(p.draw_date || "")) + "）</h2>" +
     picksHtml +
     '<p class="muted">' + (p.seed_key
       ? '產生方式可重現：四組種子 <code>' + esc(p.seed_key) + '</code>（v2），七字種子 <code>' + esc(p7.seed_key || "") + '</code>，基準為第五代攪珠機時代數據。'
@@ -104,7 +117,7 @@
   var hist = D.history || [];
   document.getElementById("review-content").innerHTML = hist.length
     ? hist.slice().reverse().map(function (h) {
-        return '<div class="card"><h2>第 ' + esc(h.draw || h.for_draw || "") + " 期覆盤</h2>" +
+        return '<div class="card"><h2>第 ' + esc(h.draw || h.for_draw || "") + " 期覆盤" + ((h.date || h.draw_date) ? "（" + wk(esc(h.date || h.draw_date)) + "）" : "") + "</h2>" +
           (h.winning ? "<p>開獎：</p>" + balls(h.winning.mains || h.winning, h.winning.extra) : "") +
           "<p>" + esc(h.summary || h.note || "") + "</p>" +
           (h.structural ? '<p class="muted">' + esc(h.structural) + "</p>" : "") + "</div>";
@@ -127,7 +140,7 @@
     "<tr><td>理論值</td><td class='num'>" + (bb.theory || 0.735) + "</td></tr></table>" +
     '<p class="muted">' + esc(bb.window || "") + "。回測顯示冇任何策略可靠地贏過隨機。</p>" +
     "<h3>版本紀錄</h3>" + (D.version_history || []).map(function (v) {
-      return "<p><strong>" + esc(v.version) + "</strong>（" + esc(v.date) + "）：" + esc(v.change) + "</p>";
+      return "<p><strong>" + esc(v.version) + "</strong>（" + wk(esc(v.date)) + "）：" + esc(v.change) + "</p>";
     }).join("") + "</div>";
 
   // ---- Seven-number detail (angles + probabilities) ----
@@ -222,7 +235,7 @@
     return "<tr><td>" + x.pool + " 個號碼池</td><td class='num'>" + x.draws + "</td></tr>";
   }).join("");
   function drawLine(d) {
-    return "<p><strong>" + esc(d.issue) + "</strong> · " + esc(d.date || "日期未載") + "</p>" + balls(d.mains, d.extra);
+    return "<p><strong>" + esc(d.issue) + "</strong> · " + wk(esc(d.date || "日期未載")) + "</p>" + balls(d.mains, d.extra);
   }
   var hs = D.history_sample || {};
   document.getElementById("history-content").innerHTML =
@@ -317,7 +330,7 @@
     '<div class="card"><h2>中獎比對</h2>' +
     '<label>對邊一期 <select id="chk-draw">' +
     recent20.map(function (d, i) {
-      return '<option value="' + i + '">第 ' + esc(d.issue) + " 期 · " + esc(d.date) + "</option>";
+      return '<option value="' + i + '">第 ' + esc(d.issue) + " 期 · " + wk(esc(d.date)) + "</option>";
     }).join("") + "</select></label>" +
     '<div id="chk-winning"></div>' +
     "<p>揀你買嘅 6 個號碼（已揀 <span id='chk-count'>0</span>/6）：</p>" +
