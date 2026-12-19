@@ -239,7 +239,7 @@
 
   // ---- Full history ----
   var eh = D.era_history || {};
-  var poolRows = (eh.pools || []).map(function (x) {
+  var poolRows = (eh.pools || []).slice().reverse().map(function (x) {
     return "<tr><td>" + x.pool + " 個號碼池</td><td class='num'>" + x.draws + "</td></tr>";
   }).join("");
   function drawLine(d) {
@@ -251,7 +251,6 @@
     "<table><tr><th>年代號碼池</th><th class='num'>期數</th></tr>" + poolRows + "</table>" +
     "<p>年代調整卡方檢驗（按各年代號碼池調整期望值）：χ² = " + eh.chi_square_df48 + "（df=48），p = " + eh.p_value +
     "。年代分界屬約略，結果只作參考，唔入推介基準。</p>" +
-    "<h3>最早幾期</h3>" + (hs.earliest || []).map(drawLine).join("") +
     "<h3>最近幾期</h3>" + (hs.latest || []).map(drawLine).join("") + "</div>";
 
   // ---- Generator ----
