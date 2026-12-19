@@ -1,9 +1,9 @@
 # 香港六合彩量化分析系統 | HK Mark Six Analytics
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-jay-hkg.github.io/hk-marksix-analytics/)
+[![Live site](https://img.shields.io/badge/Live-GitHub%20Pages-blue)](https://ai-quant-hk.github.io/hk-marksix-analytics/)
 
-**網站（即時睇）**：https://ai-jay-hkg.github.io/hk-marksix-analytics/
+**網站（即時睇）**：https://ai-quant-hk.github.io/hk-marksix-analytics/
 
 第五代攪珠機基準嘅六合彩分析框架公開版：每期四組推介（均衡／遺漏／近熱／避熱門）
 加一組七字複式，開獎後逐組覆盤、累計命中對理論值量度，方向變更要證據達門檻先提出。
@@ -40,8 +40,8 @@
 
 ## 相關項目
 
-- [香港賽馬量化分析系統](https://ai-jay-hkg.github.io/hk-racing-analytics/) — 賽前分析、臨場版、逐場覆盤
-- [雙色球量化分析系統](https://ai-jay-hkg.github.io/ssq-analytics/) — 雙色球四組推介、結構分析、對獎預算
+- [香港賽馬量化分析系統](https://ai-quant-hk.github.io/hk-racing-analytics/) — 賽前分析、臨場版、逐場覆盤
+- [雙色球量化分析系統](https://ai-quant-hk.github.io/ssq-analytics/) — 雙色球四組推介、結構分析、對獎預算
 
 ## English
 
