@@ -139,7 +139,7 @@
     "<h3>回測基準（基準期擴展窗）</h3><table><tr><th>策略</th><th class='num'>平均命中</th></tr>" + bbRows +
     "<tr><td>理論值</td><td class='num'>" + (bb.theory || 0.735) + "</td></tr></table>" +
     '<p class="muted">' + esc(bb.window || "") + "。回測顯示冇任何策略可靠地贏過隨機。</p>" +
-    "<h3>版本紀錄</h3>" + (D.version_history || []).map(function (v) {
+    "<h3>版本紀錄</h3>" + (D.version_history || []).slice().reverse().map(function (v) {
       return "<p><strong>" + esc(v.version) + "</strong>（" + wk(esc(v.date)) + "）：" + esc(v.change) + "</p>";
     }).join("") + "</div>";
 
